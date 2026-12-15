@@ -15,11 +15,11 @@ export const translations = {
       { value: 15, suffix: '+', label: 'apps Django en un sistema modular' },
       { value: 40, suffix: '+', label: 'endpoints REST desarrollados' },
       { value: 500, suffix: '+', label: 'inscripciones en la plataforma CNEISI' },
-      { value: 85, suffix: '%', label: 'de Ingeniería en Sistemas aprobada' }
+      { value: 95, suffix: '%', label: 'de Ingeniería en Sistemas aprobada' }
     ],
     about: {
       title: 'Perfil profesional',
-      text: 'Estudiante avanzado de Ingeniería en Sistemas de Información (UTN FRLP, 85% aprobado) con experiencia en desarrollo de software end-to-end, APIs REST, análisis funcional, automatización y datos. Aplico herramientas de IA al desarrollo, aprendizaje y resolución de problemas. Perfil proactivo y analítico, orientado a transformar necesidades del negocio en soluciones tecnológicas.',
+      text: 'Estudiante avanzado de Ingeniería en Sistemas de Información (UTN FRLP, 95% aprobado) con experiencia en desarrollo de software end-to-end, APIs REST, análisis funcional, automatización y datos. Aplico herramientas de IA al desarrollo, aprendizaje y resolución de problemas. Perfil proactivo y analítico, orientado a transformar necesidades del negocio en soluciones tecnológicas.',
       text2: 'Trabajo de punta a punta: relevamiento con usuarios, análisis de procesos, diseño e implementación de funcionalidades, pruebas y despliegue, con conocimientos académicos de IA generativa y ciencia de datos. Me caracterizan el aprendizaje rápido, la iniciativa y la orientación a resolver necesidades concretas del negocio.',
       data: 'Datos de contacto',
       location: 'Ubicación',
@@ -62,7 +62,7 @@ export const translations = {
       ],
       educationItems: [
         { title: 'Bachiller en Cs. Sociales', where: 'Colegio del Centenario', when: '2013 – 2018', icon: 'school' },
-        { title: 'Ingeniería en Sistemas de Información', where: 'UTN FRLP', when: '85% aprobado · Abril 2019 – 2027 (estimado)', desc: 'Programación, estructuras de datos, bases de datos, análisis y diseño de sistemas, arquitectura de software y ciencia de datos.', icon: 'university' },
+        { title: 'Ingeniería en Sistemas de Información', where: 'UTN FRLP', when: '95% aprobado · Abril 2019 – 2027 (estimado)', desc: 'Programación, estructuras de datos, bases de datos, análisis y diseño de sistemas, arquitectura de software y ciencia de datos.', icon: 'university' },
         { title: 'Desarrollo Frontend', where: 'CoderHouse', when: 'Agosto – Diciembre 2025', desc: 'HTML, CSS, JavaScript, React, diseño responsive, consumo de APIs y publicación de sitios.', icon: 'coderhouse' }
       ]
     },
@@ -98,11 +98,11 @@ export const translations = {
       { value: 15, suffix: '+', label: 'Django apps in a modular system' },
       { value: 40, suffix: '+', label: 'REST endpoints built' },
       { value: 500, suffix: '+', label: 'registrations on the CNEISI platform' },
-      { value: 85, suffix: '%', label: 'of the Systems Engineering degree completed' }
+      { value: 95, suffix: '%', label: 'of the Systems Engineering degree completed' }
     ],
     about: {
       title: 'Professional profile',
-      text: 'Advanced Information Systems Engineering student (UTN FRLP, 85% completed) with experience in end-to-end software development, REST APIs, functional analysis, automation and data. I apply AI tools to development, learning and problem solving. Proactive and analytical profile, focused on turning business needs into technology solutions.',
+      text: 'Advanced Information Systems Engineering student (UTN FRLP, 95% completed) with experience in end-to-end software development, REST APIs, functional analysis, automation and data. I apply AI tools to development, learning and problem solving. Proactive and analytical profile, focused on turning business needs into technology solutions.',
       text2: 'I work end to end: gathering requirements with users, process analysis, designing and implementing features, testing and deployment, with academic knowledge of generative AI and data science. Defined by fast learning, initiative and a focus on solving concrete business needs.',
       data: 'Contact details',
       location: 'Location',
@@ -145,7 +145,7 @@ export const translations = {
       ],
       educationItems: [
         { title: 'Social Sciences High School Diploma', where: 'Colegio del Centenario', when: '2013 – 2018', icon: 'school' },
-        { title: 'Information Systems Engineering', where: 'UTN FRLP', when: '85% completed · April 2019 – 2027 (expected)', desc: 'Programming, data structures, databases, systems analysis and design, software architecture and data science.', icon: 'university' },
+        { title: 'Information Systems Engineering', where: 'UTN FRLP', when: '95% completed · April 2019 – 2027 (expected)', desc: 'Programming, data structures, databases, systems analysis and design, software architecture and data science.', icon: 'university' },
         { title: 'Frontend Development', where: 'CoderHouse', when: 'August – December 2025', desc: 'HTML, CSS, JavaScript, React, responsive design, API consumption and site deployment.', icon: 'coderhouse' }
       ]
     },
