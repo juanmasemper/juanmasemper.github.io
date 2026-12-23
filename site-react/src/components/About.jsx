@@ -16,8 +16,8 @@ export default function About(){
       <p className="lead">{t.about.text}</p>
       {t.about.text2 && <p className="lead" style={{marginTop:14}}>{t.about.text2}</p>}
       <div className="info-grid">
-        {items.map(([label, value]) => (
-          <div key={label} className="info-card tilt" data-tilt="8">
+        {items.map(([label, value], i) => (
+          <div key={label} className="info-card tilt" data-tilt="8" style={{'--i': i}}>
             <strong>{label}</strong>
             <span>{value}</span>
           </div>

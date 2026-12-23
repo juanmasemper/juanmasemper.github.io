@@ -35,7 +35,7 @@ export default function Experience(){
               <span className="when">{w.when}</span>
             </header>
             <ul>
-              {w.bullets.map(b => <li key={b}>{b}</li>)}
+              {w.bullets.map((b, i) => <li key={b} style={{'--i': i}}>{b}</li>)}
             </ul>
           </article>
         ))}
@@ -43,8 +43,8 @@ export default function Experience(){
 
       <h3 className="sub">{t.experience.education}</h3>
       <div className="edu-grid">
-        {t.experience.educationItems.map(e => (
-          <article key={e.title} className="edu-card tilt" data-tilt="7">
+        {t.experience.educationItems.map((e, i) => (
+          <article key={e.title} className="edu-card tilt" data-tilt="7" style={{'--i': i}}>
             <div className="edu-icon"><EduIcon type={e.icon} /></div>
             <div>
               <strong>{e.title}</strong>
@@ -58,8 +58,8 @@ export default function Experience(){
 
       <h3 className="sub">CoderHouse — {t.experience.diplomas}</h3>
       <div className="diploma-grid">
-        {DIPLOMAS.map(d => (
-          <a key={d.src} className="diploma tilt" data-tilt="8" href={d.src} target="_blank" rel="noreferrer">
+        {DIPLOMAS.map((d, i) => (
+          <a key={d.src} className="diploma tilt" data-tilt="8" style={{'--i': i}} href={d.src} target="_blank" rel="noreferrer">
             <img src={d.src} alt={`${t.experience.diplomas}: ${d.title}`} onError={ev => { ev.currentTarget.onerror = null; ev.currentTarget.src = '/images/coderhouse-diploma-1.svg' }} />
             <span>{d.title}</span>
           </a>

@@ -82,7 +82,7 @@ export default function Projects(){
       <div className="project-grid">
         {visibleProjects.map((p, i) => {
           return (
-            <button key={p.title} type="button" className="project project-button tilt" data-tilt="9" onClick={() => setSelectedProject(p)} style={{'--i': i}}>
+            <button key={p.title} type="button" className="project project-button tilt" data-tilt="9" onClick={() => setSelectedProject(p)} style={{'--i': i, '--col': i % 3}}>
               <div className={`thumb${p.img ? '' : ' generated'}`} style={p.img ? {backgroundImage: `url(${p.img})`, ...(p.previewFit ? {backgroundSize: p.previewFit, backgroundRepeat: 'no-repeat', backgroundColor: p.previewBackground || '#15110e'} : {})} : p.previewGradient ? {backgroundImage: p.previewGradient} : undefined} aria-hidden="true">{!p.img && (p.previewLabel || '</>')}</div>
               <div className="info">
                 <strong>{p.title}</strong>

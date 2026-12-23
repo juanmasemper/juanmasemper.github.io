@@ -43,12 +43,12 @@ export default function Skills(){
     <section id="skills" className="skills">
       <h2>{t.skills.title}</h2>
       <div className="tech-grid">
-        {Object.entries(TECH).map(([group, items]) => (
-          <div key={group} className="tech-col tilt" data-tilt="5">
+        {Object.entries(TECH).map(([group, items], c) => (
+          <div key={group} className="tech-col tilt" data-tilt="5" style={{'--c': c}}>
             <h3>{t.techGroups[group]}</h3>
             <ul>
-              {items.map(([name, slug]) => (
-                <li key={name} className="tech-item">
+              {items.map(([name, slug], i) => (
+                <li key={name} className="tech-item" style={{'--i': i}}>
                   {slug ? <IconInline slug={slug} name={name} /> : <span className="tech-icon dot" aria-hidden="true" />}
                   <span className="tech-name">{name}</span>
                 </li>
@@ -61,13 +61,13 @@ export default function Skills(){
       <div className="tag-row">
         <h3>{t.skills.functional}</h3>
         <ul className="tag-list">
-          {t.functionalList.map(item => <li key={item}>{item}</li>)}
+          {t.functionalList.map((item, i) => <li key={item} style={{'--i': i}}>{item}</li>)}
         </ul>
       </div>
       <div className="tag-row">
         <h3>{t.skills.soft}</h3>
         <ul className="tag-list soft">
-          {t.softList.map(item => <li key={item}>{item}</li>)}
+          {t.softList.map((item, i) => <li key={item} style={{'--i': i}}>{item}</li>)}
         </ul>
       </div>
     </section>

@@ -25,6 +25,9 @@ function hexToRgb(color){
 }
 
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t))
+const clamp01 = v => Math.min(Math.max(v, 0), 1)
+const easeOut = t => 1 - Math.pow(1 - t, 3)
+const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
 
 export default function Hyperspace(){
   const canvasRef = useRef(null)
@@ -38,6 +41,8 @@ export default function Hyperspace(){
     let pointer = { x: 0, y: 0 }, eased = { x: 0, y: 0 }
     let lastScroll = window.scrollY, scrollVelocity = 0, wPhase = 0
     let particles = []
+    // Entrada: "appear" hace crecer la escena y "unfold" despliega la cuarta dimensión.
+    let born = null, appear = reduce ? 1 : 0, unfold = reduce ? 1 : 0
 
     const readColors = () => {
       const style = getComputedStyle(document.documentElement)
@@ -66,25 +71,45 @@ export default function Hyperspace(){
     // Campo de partículas que avanza hacia la cámara; el scroll lo acelera.
     const drawParticles = speed => {
       const fov = Math.min(width, height) * 0.9
+      const project = (p, z) => [
+        width / 2 + (p.x - eased.x * 0.15 * (1 - z)) * fov / z * 0.5,
+        height / 2 + (p.y - eased.y * 0.15 * (1 - z)) * fov / z * 0.5
+      ]
       for(const p of particles){
         p.z -= speed
         if(p.z <= 0.02) Object.assign(p, spawn(1))
-        const sx = width / 2 + (p.x - eased.x * 0.15 * (1 - p.z)) * fov / p.z * 0.5
-        const sy = height / 2 + (p.y - eased.y * 0.15 * (1 - p.z)) * fov / p.z * 0.5
+        const [sx, sy] = project(p, p.z)
         if(sx < -20 || sx > width + 20 || sy < -20 || sy > height + 20){ Object.assign(p, spawn(1)); continue }
         const near = 1 - p.z
         const [r, g, b] = mix(colors.a, colors.b, near)
-        ctx.fillStyle = `rgba(${r},${g},${b},${(colors.light ? 0.35 : 0.6) * near})`
-        ctx.beginPath()
-        ctx.arc(sx, sy, 0.4 + near * 1.8, 0, Math.PI * 2)
-        ctx.fill()
+        const color = `rgba(${r},${g},${b},${(colors.light ? 0.35 : 0.6) * near})`
+        // A alta velocidad cada partícula deja una estela, como un salto al hiperespacio.
+        if(speed > 0.006){
+          const [tx, ty] = project(p, Math.min(p.z + speed * 7, 1))
+          ctx.strokeStyle = color
+          ctx.lineWidth = 0.4 + near * 1.6
+          ctx.beginPath()
+          ctx.moveTo(tx, ty)
+          ctx.lineTo(sx, sy)
+          ctx.stroke()
+        } else {
+          ctx.fillStyle = color
+          ctx.beginPath()
+          ctx.arc(sx, sy, 0.4 + near * 1.8, 0, Math.PI * 2)
+          ctx.fill()
+        }
       }
     }
 
     const drawTesseract = (time, cx, cy, size, alpha) => {
       const t = time * 0.00025
+      // Destello de los vértices mientras se despliega la cuarta dimensión.
+      const flash = Math.sin(unfold * Math.PI)
       const projected = VERTICES.map(v => {
         const p = v.slice()
+        // Con unfold = 0 la coordenada W es nula y el teseracto es un cubo 3D;
+        // al crecer, el cubo interior y el exterior se separan en la cuarta dimensión.
+        p[3] *= unfold
         rotate(p, 0, 3, t * 1.1 + wPhase)        // plano XW
         rotate(p, 1, 3, t * 0.7)                 // plano YW
         rotate(p, 2, 3, t * 0.5 + wPhase * 0.6)  // plano ZW
@@ -114,9 +139,9 @@ export default function Hyperspace(){
         const [r, g, b] = mix(colors.a, colors.b, v.w)
         ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`
         ctx.shadowColor = `rgb(${r},${g},${b})`
-        ctx.shadowBlur = colors.light ? 0 : 12
+        ctx.shadowBlur = colors.light ? 0 : 12 + flash * 30
         ctx.beginPath()
-        ctx.arc(v.x, v.y, 1.5 + v.depth * 2.2, 0, Math.PI * 2)
+        ctx.arc(v.x, v.y, 1.5 + v.depth * 2.2 + flash * 3, 0, Math.PI * 2)
         ctx.fill()
       }
       ctx.shadowBlur = 0
@@ -124,6 +149,11 @@ export default function Hyperspace(){
 
     const frame = time => {
       raf = 0
+      if(born === null) born = time
+      if(!reduce){
+        appear = easeOut(clamp01((time - born) / 1400))
+        unfold = easeInOut(clamp01((time - born - 700) / 2200))
+      }
       const scroll = window.scrollY
       scrollVelocity += (scroll - lastScroll - scrollVelocity) * 0.15
       lastScroll = scroll
@@ -133,15 +163,16 @@ export default function Hyperspace(){
       eased.y += (pointer.y - eased.y) * 0.05
 
       ctx.clearRect(0, 0, width, height)
-      drawParticles(0.0018 + Math.min(Math.abs(scrollVelocity), 60) * 0.0004)
+      const warp = Math.pow(1 - appear, 2) * 0.035
+      drawParticles(0.0018 + warp + Math.min(Math.abs(scrollVelocity), 60) * 0.0004)
 
       const mobile = width < 640
-      const size = Math.min(width, height) * (mobile ? 0.5 : 0.62)
+      const size = Math.min(width, height) * (mobile ? 0.5 : 0.62) * appear
       // El teseracto se desplaza de lado a lado a medida que se recorre la página.
       const sway = Math.sin(scroll * 0.0011 + 0.9)
       const cx = width / 2 + sway * width * (mobile ? 0.2 : 0.36)
       const cy = height * 0.48 + Math.cos(scroll * 0.0008) * height * 0.06
-      drawTesseract(time, cx, cy, size, (colors.light ? 0.5 : 0.7) * (mobile ? 0.45 : 1))
+      drawTesseract(time, cx, cy, size, (colors.light ? 0.5 : 0.7) * (mobile ? 0.45 : 1) * appear)
 
       if(!reduce && !document.hidden) raf = requestAnimationFrame(frame)
     }
