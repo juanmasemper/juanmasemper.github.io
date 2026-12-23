@@ -1,7 +1,7 @@
 import React from 'react'
 import { useLanguage } from '../i18n'
 
-const ORBIT = ['Python', 'Django', 'React', 'SQL', 'Docker', 'Celery', 'REST', 'IA']
+const ORBIT = ['Python', 'Django', 'React', 'SQL', 'Docker', 'JavaScript', 'REST', 'IA']
 
 export default function Hero(){
   const {t} = useLanguage()
