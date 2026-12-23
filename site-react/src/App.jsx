@@ -1,7 +1,8 @@
-import React, { useEffect, useLayoutEffect, useState } from 'react'
+import React, { useLayoutEffect, useState } from 'react'
 import { LanguageContext, translations } from './i18n'
-import { useRoute, getLastNavigation, scrollToHash } from './router'
-import { observeReveals } from './animations'
+import { useRoute, getLastNavigation, getPreviousPath, scrollToHash } from './router'
+import { observeReveals, settleReveals } from './animations'
+import { withTransition, revealCard } from './transitions'
 import Header from './components/Header'
 import Background3D from './components/Background3D'
 import Hero from './components/Hero'
@@ -34,12 +35,13 @@ function App(){
   const path = useRoute()
   const projectSlug = path.match(/^\/proyectos\/([^/]+)\/?$/)?.[1]
 
-  useEffect(() => {
+  // useLayoutEffect: el tema y el idioma tienen que estar aplicados cuando el crossfade captura lo nuevo.
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('portfolio-theme', theme)
   }, [theme])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = lang
     localStorage.setItem('portfolio-language', lang)
   }, [lang])
@@ -53,6 +55,13 @@ function App(){
     } else if(!scrollToHash(hash, 'instant')){
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
+    const previous = getPreviousPath()
+    if(previous){
+      // Se llega fundiendo desde otra página: lo que ya está en pantalla no repite su entrada.
+      settleReveals()
+      if(hash === '#projects') revealCard(previous)
+      settleReveals()
+    }
     observeReveals()
   }, [path])
 
@@ -62,8 +71,8 @@ function App(){
         <div className="scroll-progress" aria-hidden="true" />
         <div className="spotlight" aria-hidden="true" />
         <Background3D />
-        <Header theme={theme} lang={lang} onLanguageChange={setLang} onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')} />
-        <div className="route" key={projectSlug || 'home'}>
+        <Header theme={theme} lang={lang} onLanguageChange={next => withTransition('language', () => setLang(next))} onToggleTheme={() => withTransition('theme', () => setTheme(current => current === 'dark' ? 'light' : 'dark'))} />
+        <div className={`route ${getPreviousPath() ? 'arrived' : ''}`} key={projectSlug || 'home'}>
           {projectSlug ? <ProjectPage slug={projectSlug} /> : <Home />}
         </div>
         <Footer />

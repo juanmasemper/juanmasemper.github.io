@@ -45,9 +45,9 @@ export default function Skills(){
       <h2>{t.skills.title}</h2>
       <div className="tech-grid">
         {Object.entries(TECH).map(([group, items], c) => (
-          <div key={group} className="tech-col tilt" data-tilt="5" style={{'--c': c}}>
+          <div key={group} className="tech-col" style={{'--c': c}}>
             <h3>{t.techGroups[group]}</h3>
-            <ul>
+            <ul data-magnify>
               {items.map(([name, slug], i) => (
                 <li key={name} className="tech-item" style={{'--i': i}}>
                   {slug ? <IconInline slug={slug} name={name} /> : <span className="tech-icon dot" aria-hidden="true" />}

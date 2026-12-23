@@ -47,6 +47,7 @@ export default function Hyperspace(){
     let born = null, appear = reduce ? 1 : 0, unfold = reduce ? 1 : 0
     // Cambio de página: salto de partículas y el teseracto se repliega y vuelve a desplegarse.
     let travel = -Infinity
+    let travelPending = false
 
     const readColors = () => {
       const style = getComputedStyle(document.documentElement)
@@ -141,24 +142,40 @@ export default function Hyperspace(){
       }
       for(const v of projected){
         const [r, g, b] = mix(colors.a, colors.b, v.w)
+        const radius = 1.5 + v.depth * 2.2 + flash * 3
+        // Halo con degradado: mismo efecto que shadowBlur, que es de lo más caro del canvas.
+        if(!colors.light){
+          const halo = radius + 8 + flash * 18
+          const glow = ctx.createRadialGradient(v.x, v.y, radius * 0.5, v.x, v.y, halo)
+          glow.addColorStop(0, `rgba(${r},${g},${b},${alpha * 0.55})`)
+          glow.addColorStop(1, `rgba(${r},${g},${b},0)`)
+          ctx.fillStyle = glow
+          ctx.beginPath()
+          ctx.arc(v.x, v.y, halo, 0, Math.PI * 2)
+          ctx.fill()
+        }
         ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`
-        ctx.shadowColor = `rgb(${r},${g},${b})`
-        ctx.shadowBlur = colors.light ? 0 : 12 + flash * 30
         ctx.beginPath()
-        ctx.arc(v.x, v.y, 1.5 + v.depth * 2.2 + flash * 3, 0, Math.PI * 2)
+        ctx.arc(v.x, v.y, radius, 0, Math.PI * 2)
         ctx.fill()
       }
-      ctx.shadowBlur = 0
     }
+
+    // En pausa durante las transiciones (el navegador ya está animando toda la pantalla)
+    // y en las páginas de proyecto, donde el fondo no se ve.
+    const paused = () => 'vt' in document.documentElement.dataset || 'project' in document.documentElement.dataset
 
     const frame = time => {
       raf = 0
+      const still = paused()
+      if(!still && travelPending){ travelPending = false; travel = time }
       dt = lastTime === null ? 1 : Math.min((time - lastTime) / (1000 / 60), 3)
       lastTime = time
-      if(born === null) born = time
+      if(born === null && !still) born = time
+      const age = time - (born ?? time)
       if(!reduce){
-        appear = easeOut(clamp01((time - born) / 1400))
-        unfold = easeInOut(clamp01((time - born - 700) / 2200))
+        appear = easeOut(clamp01(age / 1400))
+        unfold = easeInOut(clamp01((age - 700) / 2200))
         const trip = clamp01((time - travel) / 1300)
         if(trip < 1) unfold *= 1 - Math.sin(trip * Math.PI) * 0.92
       }
@@ -183,7 +200,7 @@ export default function Hyperspace(){
       const cy = height * 0.48 + Math.cos(scroll * 0.0008) * height * 0.06
       drawTesseract(time, cx, cy, size, (colors.light ? 0.5 : 0.7) * (mobile ? 0.45 : 1) * appear)
 
-      if(!reduce && !document.hidden) raf = requestAnimationFrame(frame)
+      if(!reduce && !document.hidden && !still) raf = requestAnimationFrame(frame)
     }
 
     const start = () => { if(!raf) raf = requestAnimationFrame(frame) }
@@ -197,10 +214,13 @@ export default function Hyperspace(){
     const onTravel = () => {
       if(window.location.pathname === lastPath) return
       lastPath = window.location.pathname
-      travel = performance.now()
+      travelPending = true
       start()
     }
-    const themeObserver = new MutationObserver(() => { readColors(); start() })
+    const themeObserver = new MutationObserver(changes => {
+      if(changes.some(change => change.attributeName !== 'data-vt')) readColors()
+      start()
+    })
 
     readColors()
     resize()
@@ -211,7 +231,7 @@ export default function Hyperspace(){
     window.addEventListener('routechange', onTravel)
     window.addEventListener('popstate', onTravel)
     if(reduce) window.addEventListener('scroll', start, { passive: true })
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-project'] })
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-project', 'data-vt'] })
 
     return () => {
       cancelAnimationFrame(raf)

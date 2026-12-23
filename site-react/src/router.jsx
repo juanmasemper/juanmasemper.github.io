@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import { routeTransition } from './transitions'
 
 // Router mínimo con la History API: rutas reales (/proyectos/slug) sin sumar dependencias.
 let lastNavigation = 'push'
+let previousPath = null
 
 export function navigate(to){
   if(to === window.location.pathname + window.location.hash) return
@@ -21,6 +23,9 @@ export function navigate(to){
 
 export function getLastNavigation(){ return lastNavigation }
 
+// Ruta anterior, o null si todavía es la primera página que se abre.
+export function getPreviousPath(){ return previousPath }
+
 // Desplaza hasta una sección dejando lugar para el header fijo.
 export function scrollToHash(hash, behavior = 'smooth'){
   const el = hash && document.querySelector(hash)
@@ -35,10 +40,26 @@ export function scrollToHash(hash, behavior = 'smooth'){
 
 export function useRoute(){
   const [path, setPath] = useState(window.location.pathname)
+  const rendered = useRef(path)
   useEffect(() => {
     if('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
-    const onPush = () => setPath(window.location.pathname)
-    const onPop = () => { lastNavigation = 'pop'; setPath(window.location.pathname) }
+    const commit = () => {
+      const to = window.location.pathname
+      if(to === rendered.current) return
+      previousPath = rendered.current
+      rendered.current = to
+      setPath(to)
+    }
+    const change = () => {
+      if(window.location.pathname !== rendered.current) routeTransition(rendered.current, window.location.pathname, commit)
+    }
+    const onPush = change
+    const onPop = e => {
+      lastNavigation = 'pop'
+      // El gesto de "atrás" de algunos navegadores ya trae su propia animación: no sumar otra.
+      if(e.hasUAVisualTransition) commit()
+      else change()
+    }
     window.addEventListener('routechange', onPush)
     window.addEventListener('popstate', onPop)
     return () => {
