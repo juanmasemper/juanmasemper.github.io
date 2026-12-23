@@ -12,6 +12,7 @@ export default function About(){
   ]
   return (
     <section id="about" className="about">
+      <p className="eyebrow">01 · {t.nav.about}</p>
       <h2>{t.about.title}</h2>
       <p className="lead">{t.about.text}</p>
       {t.about.text2 && <p className="lead" style={{marginTop:14}}>{t.about.text2}</p>}

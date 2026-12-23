@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://juanmasemper-github-io-lac.vercel.app/sitemap.xml

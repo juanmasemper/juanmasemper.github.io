@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useState } from 'react'
 import { LanguageContext, translations } from './i18n'
+import { useRoute, getLastNavigation, scrollToHash } from './router'
+import { observeReveals } from './animations'
 import Header from './components/Header'
 import Background3D from './components/Background3D'
 import Hero from './components/Hero'
@@ -9,11 +11,28 @@ import Skills from './components/Skills'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
-import VisitorCounter from './components/VisitorCounter'
+import ProjectPage from './components/ProjectPage'
+import Footer from './components/Footer'
+
+function Home(){
+  return (
+    <main className="container">
+      <Hero />
+      <div className="reveal"><Stats /></div>
+      <div className="reveal section-card"><About /></div>
+      <div className="reveal section-card"><Skills /></div>
+      <div className="reveal section-card"><Experience /></div>
+      <div className="reveal section-card"><Projects /></div>
+      <div className="reveal section-card"><Contact /></div>
+    </main>
+  )
+}
 
 function App(){
   const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'dark')
   const [lang, setLang] = useState(() => localStorage.getItem('portfolio-language') || 'es')
+  const path = useRoute()
+  const projectSlug = path.match(/^\/proyectos\/([^/]+)\/?$/)?.[1]
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -25,6 +44,18 @@ function App(){
     localStorage.setItem('portfolio-language', lang)
   }, [lang])
 
+  // Al cambiar de ruta: volver a la posición guardada (botón atrás), ir al ancla o arrancar arriba.
+  useLayoutEffect(() => {
+    const saved = window.history.state?.scrollY
+    const hash = window.location.hash
+    if(getLastNavigation() === 'pop' && typeof saved === 'number'){
+      window.scrollTo({ top: saved, behavior: 'instant' })
+    } else if(!scrollToHash(hash, 'instant')){
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+    observeReveals()
+  }, [path])
+
   return (
     <LanguageContext.Provider value={{lang, t: translations[lang]}}>
       <div className="app">
@@ -32,16 +63,10 @@ function App(){
         <div className="spotlight" aria-hidden="true" />
         <Background3D />
         <Header theme={theme} lang={lang} onLanguageChange={setLang} onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')} />
-        <main className="container">
-          <Hero />
-          <div className="reveal"><Stats /></div>
-          <div className="reveal section-card"><About /></div>
-          <div className="reveal section-card"><Skills /></div>
-          <div className="reveal section-card"><Experience /></div>
-          <div className="reveal section-card"><Projects /></div>
-          <div className="reveal section-card"><Contact /></div>
-        </main>
-        <footer className="footer">© {new Date().getFullYear()} Juan Manuel Semper <VisitorCounter /></footer>
+        <div className="route" key={projectSlug || 'home'}>
+          {projectSlug ? <ProjectPage slug={projectSlug} /> : <Home />}
+        </div>
+        <Footer />
       </div>
     </LanguageContext.Provider>
   )

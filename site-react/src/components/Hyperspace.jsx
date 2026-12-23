@@ -37,12 +37,16 @@ export default function Hyperspace(){
     const ctx = canvas.getContext('2d')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let width = 0, height = 0, dpr = 1, raf = 0
+    // Duración del cuadro en unidades de 60 fps: así la velocidad no depende de la frecuencia del monitor.
+    let lastTime = null, dt = 1
     let colors = { a: [124, 92, 255], b: [34, 211, 238], light: false }
     let pointer = { x: 0, y: 0 }, eased = { x: 0, y: 0 }
     let lastScroll = window.scrollY, scrollVelocity = 0, wPhase = 0
     let particles = []
     // Entrada: "appear" hace crecer la escena y "unfold" despliega la cuarta dimensión.
     let born = null, appear = reduce ? 1 : 0, unfold = reduce ? 1 : 0
+    // Cambio de página: salto de partículas y el teseracto se repliega y vuelve a desplegarse.
+    let travel = -Infinity
 
     const readColors = () => {
       const style = getComputedStyle(document.documentElement)
@@ -76,7 +80,7 @@ export default function Hyperspace(){
         height / 2 + (p.y - eased.y * 0.15 * (1 - z)) * fov / z * 0.5
       ]
       for(const p of particles){
-        p.z -= speed
+        p.z -= speed * dt
         if(p.z <= 0.02) Object.assign(p, spawn(1))
         const [sx, sy] = project(p, p.z)
         if(sx < -20 || sx > width + 20 || sy < -20 || sy > height + 20){ Object.assign(p, spawn(1)); continue }
@@ -102,7 +106,7 @@ export default function Hyperspace(){
     }
 
     const drawTesseract = (time, cx, cy, size, alpha) => {
-      const t = time * 0.00025
+      const t = time * 0.00016
       // Destello de los vértices mientras se despliega la cuarta dimensión.
       const flash = Math.sin(unfold * Math.PI)
       const projected = VERTICES.map(v => {
@@ -149,22 +153,27 @@ export default function Hyperspace(){
 
     const frame = time => {
       raf = 0
+      dt = lastTime === null ? 1 : Math.min((time - lastTime) / (1000 / 60), 3)
+      lastTime = time
       if(born === null) born = time
       if(!reduce){
         appear = easeOut(clamp01((time - born) / 1400))
         unfold = easeInOut(clamp01((time - born - 700) / 2200))
+        const trip = clamp01((time - travel) / 1300)
+        if(trip < 1) unfold *= 1 - Math.sin(trip * Math.PI) * 0.92
       }
       const scroll = window.scrollY
-      scrollVelocity += (scroll - lastScroll - scrollVelocity) * 0.15
+      scrollVelocity += ((scroll - lastScroll) / dt - scrollVelocity) * (1 - Math.pow(0.85, dt))
       lastScroll = scroll
       // El scroll empuja la rotación a través de la cuarta dimensión.
       wPhase = scroll * 0.0016
-      eased.x += (pointer.x - eased.x) * 0.05
-      eased.y += (pointer.y - eased.y) * 0.05
+      const follow = 1 - Math.pow(0.95, dt)
+      eased.x += (pointer.x - eased.x) * follow
+      eased.y += (pointer.y - eased.y) * follow
 
       ctx.clearRect(0, 0, width, height)
-      const warp = Math.pow(1 - appear, 2) * 0.035
-      drawParticles(0.0018 + warp + Math.min(Math.abs(scrollVelocity), 60) * 0.0004)
+      const warp = Math.pow(1 - appear, 2) * 0.035 + Math.pow(1 - clamp01((time - travel) / 1100), 2) * 0.03
+      drawParticles(0.0012 + warp + Math.min(Math.abs(scrollVelocity), 60) * 0.0004)
 
       const mobile = width < 640
       const size = Math.min(width, height) * (mobile ? 0.5 : 0.62) * appear
@@ -184,6 +193,13 @@ export default function Hyperspace(){
     }
     const onVisibility = () => { if(!document.hidden && !reduce) start() }
     const onResize = () => { resize(); start() }
+    let lastPath = window.location.pathname
+    const onTravel = () => {
+      if(window.location.pathname === lastPath) return
+      lastPath = window.location.pathname
+      travel = performance.now()
+      start()
+    }
     const themeObserver = new MutationObserver(() => { readColors(); start() })
 
     readColors()
@@ -192,14 +208,18 @@ export default function Hyperspace(){
     window.addEventListener('resize', onResize)
     window.addEventListener('pointermove', onPointer, { passive: true })
     document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('routechange', onTravel)
+    window.addEventListener('popstate', onTravel)
     if(reduce) window.addEventListener('scroll', start, { passive: true })
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-project'] })
 
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', onResize)
       window.removeEventListener('pointermove', onPointer)
       document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('routechange', onTravel)
+      window.removeEventListener('popstate', onTravel)
       window.removeEventListener('scroll', start)
       themeObserver.disconnect()
     }

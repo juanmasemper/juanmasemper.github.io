@@ -44,6 +44,7 @@ export default function Contact(){
 
   return (
     <section id="contact" className="contact">
+      <p className="eyebrow">05 · {t.nav.contact}</p>
       <h2>{t.contact.title}</h2>
       <div className="contact-layout">
         <div className="contact-info">

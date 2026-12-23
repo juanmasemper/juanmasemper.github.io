@@ -41,6 +41,7 @@ export default function Skills(){
   const {t} = useLanguage()
   return (
     <section id="skills" className="skills">
+      <p className="eyebrow">02 · {t.nav.skills}</p>
       <h2>{t.skills.title}</h2>
       <div className="tech-grid">
         {Object.entries(TECH).map(([group, items], c) => (

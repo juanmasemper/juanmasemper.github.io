@@ -1,19 +1,24 @@
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function initReveals(){
-  const items = document.querySelectorAll('.reveal')
+let revealObserver = null
+
+// Observa los .reveal que todavía no se mostraron. Se llama en cada cambio de ruta.
+export function observeReveals(){
+  const items = document.querySelectorAll('.reveal:not(.is-visible)')
   if(!('IntersectionObserver' in window)){
     items.forEach(el => el.classList.add('is-visible'))
     return
   }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if(!entry.isIntersecting) return
-      entry.target.classList.add('is-visible')
-      io.unobserve(entry.target)
-    })
-  }, { threshold: 0.1 })
-  items.forEach(el => io.observe(el))
+  if(!revealObserver){
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(!entry.isIntersecting) return
+        entry.target.classList.add('is-visible')
+        revealObserver.unobserve(entry.target)
+      })
+    }, { threshold: 0.1 })
+  }
+  items.forEach(el => revealObserver.observe(el))
 }
 
 // Expone puntero y scroll como variables CSS para el fondo 3D y el spotlight.
@@ -76,7 +81,6 @@ function initTilt(){
 
 export function initEffects(){
   if(typeof window === 'undefined') return
-  initReveals()
   if(reduceMotion()) return
   initSceneVars()
   initTilt()

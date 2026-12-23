@@ -67,7 +67,9 @@ export const translations = {
         { title: 'Desarrollo Frontend', where: 'CoderHouse', when: 'Agosto – Diciembre 2025', desc: 'HTML, CSS, JavaScript, React, diseño responsive, consumo de APIs y publicación de sitios.', icon: 'coderhouse' }
       ]
     },
-    projects: { title: 'Proyectos destacados', intro: 'Más proyectos y demos en mi GitHub:', all: 'Todos', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Datos' }, filterLabel: 'Filtrar proyectos por tecnología', link: 'Ver proyecto ↗', close: 'Cerrar detalle' },
+    projects: { title: 'Proyectos destacados', intro: 'Más proyectos y demos en mi GitHub:', all: 'Todos', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Datos' }, filterLabel: 'Filtrar proyectos por tecnología', open: 'Ver caso de estudio' },
+    projectPage: { back: 'Volver a proyectos', live: 'Ver sitio en vivo', code: 'Ver código', screenshot: 'Captura', overview: 'Resumen', overviewTitle: 'De qué se trata', features: 'Funcionalidades', featuresTitle: 'Qué hace', stack: 'Stack', stackTitle: 'Tecnologías', prev: 'Anterior', next: 'Siguiente', more: 'Más proyectos', notFound: 'No encontré ese proyecto' },
+    footer: { tagline: 'Software a medida · Automatización · Datos e IA' },
     contact: {
       title: 'Contacto',
       intro: 'Disponibilidad full time · presencial / híbrida / remota',
@@ -152,7 +154,9 @@ export const translations = {
         { title: 'Frontend Development', where: 'CoderHouse', when: 'August – December 2025', desc: 'HTML, CSS, JavaScript, React, responsive design, API consumption and site deployment.', icon: 'coderhouse' }
       ]
     },
-    projects: { title: 'Featured projects', intro: 'More projects and demos on my GitHub:', all: 'All', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Data' }, filterLabel: 'Filter projects by technology', link: 'View project ↗', close: 'Close details' },
+    projects: { title: 'Featured projects', intro: 'More projects and demos on my GitHub:', all: 'All', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Data' }, filterLabel: 'Filter projects by technology', open: 'View case study' },
+    projectPage: { back: 'Back to projects', live: 'View live site', code: 'View code', screenshot: 'Screenshot', overview: 'Overview', overviewTitle: 'What it is', features: 'Features', featuresTitle: 'What it does', stack: 'Stack', stackTitle: 'Technologies', prev: 'Previous', next: 'Next', more: 'More projects', notFound: 'Project not found' },
+    footer: { tagline: 'Custom software · Automation · Data & AI' },
     contact: {
       title: 'Contact',
       intro: 'Available full time · on-site / hybrid / remote',

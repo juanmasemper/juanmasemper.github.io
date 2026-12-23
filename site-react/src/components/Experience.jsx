@@ -20,6 +20,7 @@ export default function Experience(){
   const {t} = useLanguage()
   return (
     <section id="experience" className="experience">
+      <p className="eyebrow">03 · {t.nav.experience}</p>
       <h2>{t.experience.title}</h2>
 
       <h3 className="sub">{t.experience.work}</h3>
