@@ -9,7 +9,7 @@ const TECH = {
   Backend: [['Django','django'],['Django REST Framework','django'],['APIs REST',null],['Celery','celery'],['WebSockets',null],['Node.js','nodedotjs']],
   Frontend: [['React','react'],['Next.js','nextdotjs'],['HTML','html5'],['CSS','css3'],['Tailwind CSS','tailwindcss']],
   Data: [['PostgreSQL','postgresql'],['MySQL','mysql'],['Prisma','prisma'],['pandas','pandas'],['Power BI','powerbi'],['Excel avanzado',null]],
-  AI: [['IA generativa',null],['LLMs',null],['Prompt engineering',null],['RAG',null],['Embeddings',null],['Gemini','googlegemini']],
+  AI: [['IA generativa',null],['LLMs',null],['Prompt engineering',null],['RAG',null],['Embeddings',null],['Gemini',null]],
   DevOps: [['Docker','docker'],['Git','git'],['GitHub','github'],['pytest','pytest'],['Vercel','vercel'],['AWS','amazonaws']]
 }
 
@@ -41,7 +41,6 @@ export default function Skills(){
   const {t} = useLanguage()
   return (
     <section id="skills" className="skills">
-      <p className="eyebrow">02 · {t.nav.skills}</p>
       <h2>{t.skills.title}</h2>
       <div className="tech-grid">
         {Object.entries(TECH).map(([group, items], c) => (

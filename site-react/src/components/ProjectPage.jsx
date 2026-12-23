@@ -86,13 +86,13 @@ export default function ProjectPage({ slug }){
         <img className="showcase-shot" src={project.img} alt={`${t.projectPage.screenshot}: ${project.title}`} style={{backgroundColor: project.previewBackground}} />
       </figure>
 
-      <section className="reveal section-card case-section">
+      <section className="section-card case-section">
         <p className="eyebrow">01 · {t.projectPage.overview}</p>
         <h2>{t.projectPage.overviewTitle}</h2>
         <p className="lead">{project.detail[lang]}</p>
       </section>
 
-      <section className="reveal section-card case-section">
+      <section className="section-card case-section">
         <p className="eyebrow">02 · {t.projectPage.features}</p>
         <h2>{t.projectPage.featuresTitle}</h2>
         <ol className="feature-grid">
@@ -105,7 +105,7 @@ export default function ProjectPage({ slug }){
         </ol>
       </section>
 
-      <section className="reveal section-card case-section">
+      <section className="section-card case-section">
         <p className="eyebrow">03 · {t.projectPage.stack}</p>
         <h2>{t.projectPage.stackTitle}</h2>
         <ul className="tag-list">
@@ -113,7 +113,7 @@ export default function ProjectPage({ slug }){
         </ul>
       </section>
 
-      <nav className="case-nav reveal" aria-label={t.projectPage.more}>
+      <nav className="case-nav" aria-label={t.projectPage.more}>
         <Link to={projectPath(prev.slug)} className="case-nav-card tilt" data-tilt="8">
           <span className="eyebrow">← {t.projectPage.prev}</span>
           <strong>{prev.title}</strong>

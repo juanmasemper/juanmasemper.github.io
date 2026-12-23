@@ -19,7 +19,7 @@ function rotate(p, a, b, angle){
 
 function hexToRgb(color){
   const m = color.trim().match(/^#([0-9a-f]{6})$/i)
-  if(!m) return [124, 92, 255]
+  if(!m) return [190, 226, 222]
   const n = parseInt(m[1], 16)
   return [n >> 16, (n >> 8) & 255, n & 255]
 }
@@ -39,21 +39,18 @@ export default function Hyperspace(){
     let width = 0, height = 0, dpr = 1, raf = 0
     // Duración del cuadro en unidades de 60 fps: así la velocidad no depende de la frecuencia del monitor.
     let lastTime = null, dt = 1
-    let colors = { a: [124, 92, 255], b: [34, 211, 238], light: false }
+    let colors = { a: [127, 182, 181], b: [213, 240, 234], light: false }
     let pointer = { x: 0, y: 0 }, eased = { x: 0, y: 0 }
     let lastScroll = window.scrollY, scrollVelocity = 0, wPhase = 0
     let particles = []
     // Entrada: "appear" hace crecer la escena y "unfold" despliega la cuarta dimensión.
     let born = null, appear = reduce ? 1 : 0, unfold = reduce ? 1 : 0
-    // Cambio de página: salto de partículas y el teseracto se repliega y vuelve a desplegarse.
-    let travel = -Infinity
-    let travelPending = false
 
     const readColors = () => {
       const style = getComputedStyle(document.documentElement)
       colors = {
-        a: hexToRgb(style.getPropertyValue('--accent')),
-        b: hexToRgb(style.getPropertyValue('--accent2')),
+        a: hexToRgb(style.getPropertyValue('--wire')),
+        b: hexToRgb(style.getPropertyValue('--wire2')),
         light: document.documentElement.dataset.theme === 'light'
       }
     }
@@ -143,17 +140,6 @@ export default function Hyperspace(){
       for(const v of projected){
         const [r, g, b] = mix(colors.a, colors.b, v.w)
         const radius = 1.5 + v.depth * 2.2 + flash * 3
-        // Halo con degradado: mismo efecto que shadowBlur, que es de lo más caro del canvas.
-        if(!colors.light){
-          const halo = radius + 8 + flash * 18
-          const glow = ctx.createRadialGradient(v.x, v.y, radius * 0.5, v.x, v.y, halo)
-          glow.addColorStop(0, `rgba(${r},${g},${b},${alpha * 0.55})`)
-          glow.addColorStop(1, `rgba(${r},${g},${b},0)`)
-          ctx.fillStyle = glow
-          ctx.beginPath()
-          ctx.arc(v.x, v.y, halo, 0, Math.PI * 2)
-          ctx.fill()
-        }
         ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`
         ctx.beginPath()
         ctx.arc(v.x, v.y, radius, 0, Math.PI * 2)
@@ -168,16 +154,13 @@ export default function Hyperspace(){
     const frame = time => {
       raf = 0
       const still = paused()
-      if(!still && travelPending){ travelPending = false; travel = time }
       dt = lastTime === null ? 1 : Math.min((time - lastTime) / (1000 / 60), 3)
       lastTime = time
       if(born === null && !still) born = time
       const age = time - (born ?? time)
       if(!reduce){
-        appear = easeOut(clamp01(age / 1400))
-        unfold = easeInOut(clamp01((age - 700) / 2200))
-        const trip = clamp01((time - travel) / 1300)
-        if(trip < 1) unfold *= 1 - Math.sin(trip * Math.PI) * 0.92
+        appear = easeOut(clamp01(age / 1000))
+        unfold = easeInOut(clamp01((age - 250) / 1650))
       }
       const scroll = window.scrollY
       scrollVelocity += ((scroll - lastScroll) / dt - scrollVelocity) * (1 - Math.pow(0.85, dt))
@@ -189,16 +172,29 @@ export default function Hyperspace(){
       eased.y += (pointer.y - eased.y) * follow
 
       ctx.clearRect(0, 0, width, height)
-      const warp = Math.pow(1 - appear, 2) * 0.035 + Math.pow(1 - clamp01((time - travel) / 1100), 2) * 0.03
+      const warp = Math.pow(1 - appear, 2) * 0.035
       drawParticles(0.0012 + warp + Math.min(Math.abs(scrollVelocity), 60) * 0.0004)
 
       const mobile = width < 640
-      const size = Math.min(width, height) * (mobile ? 0.5 : 0.62) * appear
+      let size = Math.min(width, height) * (mobile ? 0.9 : 1.1)
       // El teseracto se desplaza de lado a lado a medida que se recorre la página.
       const sway = Math.sin(scroll * 0.0011 + 0.9)
-      const cx = width / 2 + sway * width * (mobile ? 0.2 : 0.36)
-      const cy = height * 0.48 + Math.cos(scroll * 0.0008) * height * 0.06
-      drawTesseract(time, cx, cy, size, (colors.light ? 0.5 : 0.7) * (mobile ? 0.45 : 1) * appear)
+      let cx = width / 2 + sway * width * (mobile ? 0.2 : 0.36)
+      let cy = height * 0.48 + Math.cos(scroll * 0.0008) * height * 0.06
+      // Detrás del contenido queda tenue, para no competir con el texto.
+      let alpha = colors.light ? 0.16 : 0.2
+      // En la portada envuelve la foto; al bajar se suelta y pasa a acompañar la lectura.
+      const anchor = document.querySelector('[data-tesseract]')
+      const hold = anchor ? 1 - easeInOut(clamp01(scroll / (height * 0.75))) : 0
+      if(hold > 0){
+        const rect = anchor.getBoundingClientRect()
+        const lerp = (from, to) => from + (to - from) * hold
+        cx = lerp(cx, rect.left + rect.width / 2)
+        cy = lerp(cy, rect.top + rect.height / 2)
+        size = lerp(size, rect.width * 2.8)
+        alpha = lerp(alpha, 0.95)
+      }
+      drawTesseract(time, cx, cy, size * appear, alpha * appear)
 
       if(!reduce && !document.hidden && !still) raf = requestAnimationFrame(frame)
     }
@@ -210,13 +206,6 @@ export default function Hyperspace(){
     }
     const onVisibility = () => { if(!document.hidden && !reduce) start() }
     const onResize = () => { resize(); start() }
-    let lastPath = window.location.pathname
-    const onTravel = () => {
-      if(window.location.pathname === lastPath) return
-      lastPath = window.location.pathname
-      travelPending = true
-      start()
-    }
     const themeObserver = new MutationObserver(changes => {
       if(changes.some(change => change.attributeName !== 'data-vt')) readColors()
       start()
@@ -228,8 +217,6 @@ export default function Hyperspace(){
     window.addEventListener('resize', onResize)
     window.addEventListener('pointermove', onPointer, { passive: true })
     document.addEventListener('visibilitychange', onVisibility)
-    window.addEventListener('routechange', onTravel)
-    window.addEventListener('popstate', onTravel)
     if(reduce) window.addEventListener('scroll', start, { passive: true })
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-project', 'data-vt'] })
 
@@ -238,8 +225,6 @@ export default function Hyperspace(){
       window.removeEventListener('resize', onResize)
       window.removeEventListener('pointermove', onPointer)
       document.removeEventListener('visibilitychange', onVisibility)
-      window.removeEventListener('routechange', onTravel)
-      window.removeEventListener('popstate', onTravel)
       window.removeEventListener('scroll', start)
       themeObserver.disconnect()
     }

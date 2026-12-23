@@ -52,9 +52,10 @@ function imageReady(img){
 }
 
 // Cambio de página. Entre una tarjeta y su proyecto (ida y vuelta) la captura es el mismo objeto.
-export function routeTransition(from, to, update){
+// "back": se llegó con atrás/adelante del navegador, que restaura el scroll donde estaba la tarjeta.
+export function routeTransition(from, to, update, back = false){
   const opening = !slugOf(from) && slugOf(to)
-  const closing = slugOf(from) && !slugOf(to) && window.location.hash === '#projects'
+  const closing = slugOf(from) && !slugOf(to) && (back || window.location.hash === '#projects')
   const slug = opening || (closing ? slugOf(from) : null)
   const project = projects.find(p => p.slug === slug)
 
@@ -73,15 +74,28 @@ export function routeTransition(from, to, update){
     const finish = () => {
       const target = opening ? pageShot() : cardShot(slug)
       if(shared && target && inViewport(target)) target.style.viewTransitionName = SHOT
+      // Sin tarjeta a la vista no hay a dónde viajar: queda en un crossfade común.
+      else if(closing) root.dataset.vt = 'route'
     }
     const waiting = opening && imageReady(pageShot())
     return waiting ? waiting.then(finish) : finish()
   })
 }
 
+// Al cambiar de página el foco quedaría perdido en <body>. Al abrir va al título; al volver, al enlace de donde se salió.
+export function focusPage(from){
+  const card = !slugOf(window.location.pathname) && cardShot(slugOf(from) || '')
+  const link = card && inViewport(card) && (card.closest('a') || card.closest('.project-feature')?.querySelector('a'))
+  const hash = window.location.hash
+  const target = link || (hash && document.querySelector(`${hash} h2`)) || document.querySelector('main h1')
+  if(!target) return
+  if(!link) target.tabIndex = -1
+  target.focus({ preventScroll: true })
+}
+
 // Al volver de un proyecto, deja a la vista la tarjeta de la que se había salido.
 export function revealCard(path){
-  const card = cardShot(slugOf(path) || '')?.closest('.project')
+  const card = cardShot(slugOf(path) || '')?.closest('.project,.project-feature')
   if(!card) return
   const rect = card.getBoundingClientRect()
   if(rect.top < 80 || rect.bottom > window.innerHeight) card.scrollIntoView({ block: 'center', behavior: 'instant' })

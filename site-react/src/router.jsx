@@ -6,7 +6,11 @@ let lastNavigation = 'push'
 let previousPath = null
 
 export function navigate(to){
-  if(to === window.location.pathname + window.location.hash) return
+  // Ya está en esa dirección, pero quizás desplazado: el enlace igual tiene que llevar a su lugar.
+  if(to === window.location.pathname + window.location.hash){
+    if(!scrollToHash(window.location.hash)) window.scrollTo({ top: 0, behavior: 'smooth' })
+    return
+  }
   // Guarda la posición actual para restaurarla al volver con el botón "atrás".
   window.history.replaceState({ ...window.history.state, scrollY: window.scrollY }, '')
   const target = new URL(to, window.location.href)
@@ -51,7 +55,7 @@ export function useRoute(){
       setPath(to)
     }
     const change = () => {
-      if(window.location.pathname !== rendered.current) routeTransition(rendered.current, window.location.pathname, commit)
+      if(window.location.pathname !== rendered.current) routeTransition(rendered.current, window.location.pathname, commit, lastNavigation === 'pop')
     }
     const onPush = change
     const onPop = e => {

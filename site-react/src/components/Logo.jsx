@@ -14,7 +14,6 @@ export default function Logo({ size = 40, className = '' }){
       <defs>
         <linearGradient id={gradient} x1="0" y1="1" x2="1" y2="0">
           <stop offset="0" style={{stopColor: 'var(--accent)'}} />
-          <stop offset=".55" stopColor="#5b8cff" />
           <stop offset="1" style={{stopColor: 'var(--accent2)'}} />
         </linearGradient>
       </defs>

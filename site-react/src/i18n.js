@@ -4,13 +4,11 @@ export const translations = {
   es: {
     nav: { home: 'Inicio', about: 'Perfil', skills: 'Stack', experience: 'Experiencia', projects: 'Proyectos', contact: 'Contacto' },
     hero: {
-      role: 'Desarrollador de Software · Ingeniería en Sistemas (UTN)',
-      subtitle: 'Automatización · IA · Datos · Páginas y aplicaciones web a medida',
-      meta: 'La Plata, Buenos Aires · Disponibilidad full time · presencial / híbrida / remota',
-      badge: 'Disponible para nuevos proyectos y oportunidades',
+      role: 'Desarrollador full stack en La Plata',
+      summary: 'Hago sistemas de gestión, paneles de datos y automatizaciones con Python, Django y React.',
+      projects: 'Ver proyectos',
       cv: 'Descargar CV',
-      contact: 'Escribime por WhatsApp',
-      whatsappMessage: '¡Hola Juan Manuel! Vi tu portfolio y me gustaría hablar con vos sobre una consulta o un proyecto a medida.'
+      meta: 'Disponible full time: presencial, híbrido o remoto.'
     },
     stats: [
       { value: 15, suffix: '+', label: 'apps Django en un sistema modular' },
@@ -67,13 +65,14 @@ export const translations = {
         { title: 'Desarrollo Frontend', where: 'CoderHouse', when: 'Agosto – Diciembre 2025', desc: 'HTML, CSS, JavaScript, React, diseño responsive, consumo de APIs y publicación de sitios.', icon: 'coderhouse' }
       ]
     },
-    projects: { title: 'Proyectos destacados', intro: 'Más proyectos y demos en mi GitHub:', all: 'Todos', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Datos' }, filterLabel: 'Filtrar proyectos por tecnología', open: 'Ver caso de estudio' },
+    projects: { title: 'Proyectos destacados', rest: 'Más trabajos', compare: { text: 'El congreso nacional de estudiantes de sistemas gestionaba sus inscripciones en planillas. En equipo hicimos la plataforma, que recibió más de 500.', alt: 'Página de inicio de la plataforma de inscripciones CNEISI', label: 'Compará el antes y el después', before: 'Planilla de ejemplo', after: 'Plataforma real', columns: ['Nombre', 'Regional', 'Pago', 'Estado', 'Nota'], sample: 'Ejemplo', yes: 'Sí' }, intro: 'Más proyectos y demos en mi GitHub:', all: 'Todos', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Datos' }, filterLabel: 'Filtrar proyectos por tecnología', open: 'Ver caso de estudio' },
     projectPage: { back: 'Volver a proyectos', live: 'Ver sitio en vivo', code: 'Ver código', screenshot: 'Captura', overview: 'Resumen', overviewTitle: 'De qué se trata', features: 'Funcionalidades', featuresTitle: 'Qué hace', stack: 'Stack', stackTitle: 'Tecnologías', prev: 'Anterior', next: 'Siguiente', more: 'Más proyectos', notFound: 'No encontré ese proyecto' },
     footer: { tagline: 'Software a medida · Automatización · Datos e IA' },
     contact: {
       title: 'Contacto',
       intro: 'Disponibilidad full time · presencial / híbrida / remota',
       networks: 'Redes',
+      whatsappMessage: '¡Hola Juan Manuel! Vi tu portfolio y me gustaría hablar con vos sobre una consulta o un proyecto a medida.',
       whatsapp: 'WhatsApp',
       copy: 'Copiar',
       copied: 'Copiado',
@@ -81,8 +80,11 @@ export const translations = {
       send: 'Enviar mensaje',
       sending: 'Enviando...',
       success: 'Mensaje enviado',
-      error: 'Error al enviar. Intenta luego.',
-      placeholders: { name: 'Tu nombre', phone: 'Teléfono', email: 'Correo', subject: 'Asunto', message: 'Mensaje' }
+      error: 'No se pudo enviar. Probá más tarde o escribime por email.',
+      optional: '(opcional)',
+      blank: 'Completá este campo',
+      badEmail: 'Escribí un email completo, por ejemplo nombre@correo.com',
+      placeholders: { name: 'Tu nombre', phone: 'Teléfono', email: 'Tu email', subject: 'Asunto', message: 'Mensaje' }
     },
     theme: { change: 'Cambiar tema' },
     language: { change: 'Cambiar idioma' },
@@ -91,13 +93,11 @@ export const translations = {
   en: {
     nav: { home: 'Home', about: 'Profile', skills: 'Stack', experience: 'Experience', projects: 'Projects', contact: 'Contact' },
     hero: {
-      role: 'Software Developer · Systems Engineering (UTN)',
-      subtitle: 'Automation · AI · Data · Custom websites and web applications',
-      meta: 'La Plata, Buenos Aires · Available full time · on-site / hybrid / remote',
-      badge: 'Open to new projects and opportunities',
+      role: 'Full stack developer in La Plata, Argentina',
+      summary: 'I build management systems, data dashboards and automations with Python, Django and React.',
+      projects: 'View projects',
       cv: 'Download CV',
-      contact: 'Message me on WhatsApp',
-      whatsappMessage: 'Hi Juan Manuel! I saw your portfolio and would like to discuss an inquiry or a custom project with you.'
+      meta: 'Available full time: on-site, hybrid or remote.'
     },
     stats: [
       { value: 15, suffix: '+', label: 'Django apps in a modular system' },
@@ -154,13 +154,14 @@ export const translations = {
         { title: 'Frontend Development', where: 'CoderHouse', when: 'August – December 2025', desc: 'HTML, CSS, JavaScript, React, responsive design, API consumption and site deployment.', icon: 'coderhouse' }
       ]
     },
-    projects: { title: 'Featured projects', intro: 'More projects and demos on my GitHub:', all: 'All', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Data' }, filterLabel: 'Filter projects by technology', open: 'View case study' },
+    projects: { title: 'Featured projects', rest: 'More work', compare: { text: 'The national congress of systems engineering students ran its registrations on spreadsheets. As a team we built the platform, which handled more than 500.', alt: 'Home page of the CNEISI registration platform', label: 'Compare before and after', before: 'Sample spreadsheet', after: 'Real platform', columns: ['Name', 'Campus', 'Paid', 'Status', 'Note'], sample: 'Sample', yes: 'Yes' }, intro: 'More projects and demos on my GitHub:', all: 'All', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Data' }, filterLabel: 'Filter projects by technology', open: 'View case study' },
     projectPage: { back: 'Back to projects', live: 'View live site', code: 'View code', screenshot: 'Screenshot', overview: 'Overview', overviewTitle: 'What it is', features: 'Features', featuresTitle: 'What it does', stack: 'Stack', stackTitle: 'Technologies', prev: 'Previous', next: 'Next', more: 'More projects', notFound: 'Project not found' },
     footer: { tagline: 'Custom software · Automation · Data & AI' },
     contact: {
       title: 'Contact',
       intro: 'Available full time · on-site / hybrid / remote',
       networks: 'Social',
+      whatsappMessage: 'Hi Juan Manuel! I saw your portfolio and would like to discuss an inquiry or a custom project with you.',
       whatsapp: 'WhatsApp',
       copy: 'Copy',
       copied: 'Copied',
@@ -168,7 +169,10 @@ export const translations = {
       send: 'Send message',
       sending: 'Sending...',
       success: 'Message sent',
-      error: 'Could not send. Try again later.',
+      error: 'Could not send. Try again later or email me.',
+      optional: '(optional)',
+      blank: 'Please fill in this field',
+      badEmail: 'Enter a full email, for example name@mail.com',
       placeholders: { name: 'Your name', phone: 'Phone', email: 'Email', subject: 'Subject', message: 'Message' }
     },
     theme: { change: 'Change theme' },

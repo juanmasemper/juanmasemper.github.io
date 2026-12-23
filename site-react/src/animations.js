@@ -1,34 +1,5 @@
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-let revealObserver = null
-
-// Observa los .reveal que todavía no se mostraron. Se llama en cada cambio de ruta.
-export function observeReveals(){
-  const items = document.querySelectorAll('.reveal:not(.is-visible)')
-  if(!('IntersectionObserver' in window)){
-    items.forEach(el => el.classList.add('is-visible'))
-    return
-  }
-  if(!revealObserver){
-    revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if(!entry.isIntersecting) return
-        entry.target.classList.add('is-visible')
-        revealObserver.unobserve(entry.target)
-      })
-    }, { threshold: 0.1 })
-  }
-  items.forEach(el => revealObserver.observe(el))
-}
-
-// Muestra sin animar las secciones que ya están en pantalla (o más arriba) al llegar desde otra página.
-export function settleReveals(){
-  // Primero medir todo y después escribir: alternarlo obliga a recalcular el layout en cada vuelta.
-  const onScreen = [...document.querySelectorAll('.reveal:not(.is-visible)')]
-    .filter(el => el.getBoundingClientRect().top < window.innerHeight)
-  onScreen.forEach(el => el.classList.add('is-visible', 'is-settled'))
-}
-
 // Expone puntero y scroll como variables CSS para el fondo 3D, el spotlight y la barra de progreso.
 // Van en cada elemento y no en <html>: ahí las heredaría toda la página y cada movimiento del mouse
 // recalcularía los estilos de todos los nodos.

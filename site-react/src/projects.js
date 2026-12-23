@@ -92,7 +92,7 @@ export const projects = [
     title: 'Plataforma de inscripciones CNEISI',
     // Sin sitio publicado: colores tomados de la captura de la plataforma.
     theme: {
-      vars: { '--bg': '#ffffff', '--page-bg': '#ffffff', '--surface': '#f4fbfb', '--surface-2': '#ecfbff', '--card': '#ffffff', '--chip-bg': '#ecfbff', '--border': '#cdeef1', '--text': '#181818', '--heading': '#181818', '--muted': '#4f5a66', '--accent': '#1a6be0', '--accent2': '#4178c8', '--on-accent': '#ffffff', '--glow': 'rgba(26,107,224,.2)', '--shadow': '0 10px 30px rgba(24,24,24,.08)', '--font-display': 'Montserrat, Arial, sans-serif', '--font-body': 'Montserrat, Arial, sans-serif' },
+      vars: { '--bg': '#ffffff', '--page-bg': '#ffffff', '--surface': '#f4fbfb', '--surface-2': '#ecfbff', '--card': '#ffffff', '--chip-bg': '#ecfbff', '--border': '#cdeef1', '--text': '#181818', '--heading': '#181818', '--muted': '#4f5a66', '--accent': '#1a6be0', '--accent2': '#2f66b5', '--on-accent': '#ffffff', '--glow': 'rgba(26,107,224,.2)', '--shadow': '0 10px 30px rgba(24,24,24,.08)', '--font-display': 'Montserrat, Arial, sans-serif', '--font-body': 'Montserrat, Arial, sans-serif' },
       fonts: 'family=Montserrat:wght@400;500;600;800',
       scheme: 'light'
     },
@@ -101,14 +101,14 @@ export const projects = [
     stack: ['Django', 'APIs REST', 'JavaScript'],
     img: '/images/cneisi-preview.webp',
     code: 'https://github.com/juanmasemper/cneisi',
-    context: { es: 'Congreso Nacional de Estudiantes de Ingeniería en Sistemas · 2024', en: 'National Congress of Systems Engineering Students · 2024' },
+    context: { es: 'Proyecto en equipo · 2024', en: 'Team project · 2024' },
     desc: {
-      es: 'Congreso Nacional de Estudiantes de Ingeniería en Sistemas · 2024 · +500 inscripciones',
-      en: 'National Congress of Systems Engineering Students · 2024 · 500+ registrations'
+      es: 'Inscripciones al Congreso Nacional de Estudiantes de Ingeniería en Sistemas · +500 inscripciones · Proyecto en equipo',
+      en: 'Registration for the National Congress of Systems Engineering Students · 500+ registrations · Team project'
     },
     detail: {
-      es: 'Plataforma full stack para 500+ inscripciones: modelado de datos, APIs REST, autenticación, panel de gestión y seguimiento de estados. Digitalización del proceso administrativo previamente gestionado en planillas.',
-      en: 'Full stack platform for 500+ registrations: data modeling, REST APIs, authentication, management panel and status tracking. Digitization of the administrative process previously handled in spreadsheets.'
+      es: 'Plataforma full stack desarrollada en equipo para 500+ inscripciones: modelado de datos, APIs REST, autenticación, panel de gestión y seguimiento de estados. Digitalización del proceso administrativo previamente gestionado en planillas.',
+      en: 'Full stack platform built as a team for 500+ registrations: data modeling, REST APIs, authentication, management panel and status tracking. Digitization of the administrative process previously handled in spreadsheets.'
     },
     features: {
       es: ['Más de 500 inscripciones gestionadas', 'Modelado de datos y APIs REST', 'Autenticación y panel de gestión', 'Seguimiento del estado de cada inscripción', 'Digitalización de un proceso que se llevaba en planillas'],
@@ -151,7 +151,7 @@ export const projects = [
     stack: ['React', 'Vite', 'Canvas 2D', 'CSS', 'Vercel'],
     img: '/images/portfolio-preview.webp',
     previewFit: 'contain',
-    previewBackground: '#080b19',
+    previewBackground: '#15191b',
     link: 'https://juanmasemper-github-io-lac.vercel.app',
     code: 'https://github.com/juanmasemper/juanmasemper.github.io',
     context: { es: 'Proyecto personal · 2026', en: 'Personal project · 2026' },
@@ -164,8 +164,8 @@ export const projects = [
       en: 'Responsive React site with Spanish and English versions, light/dark theme and a custom interactive scene: a tesseract (4D hypercube) rotating in four dimensions that reacts to scroll and pointer, drawn on Canvas without external libraries. Deployed on Vercel.'
     },
     features: {
-      es: ['Teseracto 4D en Canvas que reacciona al scroll y al puntero', 'Animaciones de entrada en 3D para cada sección', 'Página de caso de estudio para cada proyecto', 'Versión en español e inglés, tema claro y oscuro', 'Identidad visual propia'],
-      en: ['4D tesseract on Canvas that reacts to scroll and pointer', '3D entrance animations for every section', 'Case study page for each project', 'Spanish and English versions, light and dark theme', 'Custom visual identity']
+      es: ['Teseracto 4D en Canvas que reacciona al scroll y al puntero', 'La captura de cada proyecto se transforma en su página al abrirlo', 'Página de caso de estudio para cada proyecto', 'Versión en español e inglés, tema claro y oscuro', 'Identidad visual propia'],
+      en: ['4D tesseract on Canvas that reacts to scroll and pointer', 'Each project screenshot morphs into its own page when opened', 'Case study page for each project', 'Spanish and English versions, light and dark theme', 'Custom visual identity']
     }
   },
   {

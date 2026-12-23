@@ -1,8 +1,7 @@
 import React, { useLayoutEffect, useState } from 'react'
 import { LanguageContext, translations } from './i18n'
 import { useRoute, getLastNavigation, getPreviousPath, scrollToHash } from './router'
-import { observeReveals, settleReveals } from './animations'
-import { withTransition, revealCard } from './transitions'
+import { withTransition, revealCard, focusPage } from './transitions'
 import Header from './components/Header'
 import Background3D from './components/Background3D'
 import Hero from './components/Hero'
@@ -17,14 +16,14 @@ import Footer from './components/Footer'
 
 function Home(){
   return (
-    <main className="container">
+    <main className="container home">
       <Hero />
-      <div className="reveal"><Stats /></div>
-      <div className="reveal section-card"><About /></div>
-      <div className="reveal section-card"><Skills /></div>
-      <div className="reveal section-card"><Experience /></div>
-      <div className="reveal section-card"><Projects /></div>
-      <div className="reveal section-card"><Contact /></div>
+      <div className="section-card"><Projects /></div>
+      <Stats />
+      <div className="section-card"><Experience /></div>
+      <div className="section-card"><Skills /></div>
+      <div className="section-card"><About /></div>
+      <div className="section-card"><Contact /></div>
     </main>
   )
 }
@@ -56,13 +55,8 @@ function App(){
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
     const previous = getPreviousPath()
-    if(previous){
-      // Se llega fundiendo desde otra página: lo que ya está en pantalla no repite su entrada.
-      settleReveals()
-      if(hash === '#projects') revealCard(previous)
-      settleReveals()
-    }
-    observeReveals()
+    if(previous && hash === '#projects' && getLastNavigation() !== 'pop') revealCard(previous)
+    if(previous) focusPage(previous)
   }, [path])
 
   return (
@@ -72,7 +66,7 @@ function App(){
         <div className="spotlight" aria-hidden="true" />
         <Background3D />
         <Header theme={theme} lang={lang} onLanguageChange={next => withTransition('language', () => setLang(next))} onToggleTheme={() => withTransition('theme', () => setTheme(current => current === 'dark' ? 'light' : 'dark'))} />
-        <div className={`route ${getPreviousPath() ? 'arrived' : ''}`} key={projectSlug || 'home'}>
+        <div className="route" key={projectSlug || 'home'}>
           {projectSlug ? <ProjectPage slug={projectSlug} /> : <Home />}
         </div>
         <Footer />
