@@ -33,7 +33,7 @@ function App(){
         <Background3D />
         <Header theme={theme} lang={lang} onLanguageChange={setLang} onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')} />
         <main className="container">
-          <div className="reveal"><Hero /></div>
+          <Hero />
           <div className="reveal"><Stats /></div>
           <div className="reveal section-card"><About /></div>
           <div className="reveal section-card"><Skills /></div>

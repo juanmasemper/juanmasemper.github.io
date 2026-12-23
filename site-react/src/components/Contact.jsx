@@ -9,8 +9,12 @@ export default function Contact(){
   const [copied, setCopied] = useState(false)
 
   async function copyEmail(){
-    await navigator.clipboard.writeText('juanmanuelsemper@gmail.com')
-    setCopied(true)
+    try{
+      await navigator.clipboard.writeText('juanmanuelsemper@gmail.com')
+      setCopied('ok')
+    }catch(err){
+      setCopied('error')
+    }
     setTimeout(() => setCopied(false), 1800)
   }
 
@@ -46,7 +50,7 @@ export default function Contact(){
           <p>{t.about.locationValue}</p>
           <p>{t.contact.intro}</p>
           <p><strong>{t.about.phone}:</strong> <a href="tel:+5492215703572">+54 9 221 570-3572</a> · <a href="https://wa.me/5492215703572" target="_blank" rel="noreferrer">{t.contact.whatsapp}</a></p>
-          <p><strong>{t.about.email}:</strong> <a href="mailto:juanmanuelsemper@gmail.com">juanmanuelsemper@gmail.com</a> <button type="button" className="copy-email" onClick={copyEmail}>{copied ? t.contact.copied : t.contact.copy}</button></p>
+          <p><strong>{t.about.email}:</strong> <a href="mailto:juanmanuelsemper@gmail.com">juanmanuelsemper@gmail.com</a> <button type="button" className="copy-email" onClick={copyEmail}>{copied === 'ok' ? t.contact.copied : copied === 'error' ? t.contact.copyFailed : t.contact.copy}</button></p>
           <p><strong>{t.contact.networks}:</strong> <a href="https://github.com/juanmasemper" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/juan-manuel-semper/" target="_blank" rel="noreferrer">LinkedIn</a></p>
         </div>
         <form id="contactForm" onSubmit={handleSubmit} className="contact-form">
@@ -58,6 +62,7 @@ export default function Contact(){
             <input name="email" type="email" placeholder={ph.email} aria-label={ph.email} required value={form.email} onChange={handleChange} />
             <input name="subject" placeholder={ph.subject} aria-label={ph.subject} value={form.subject} onChange={handleChange} />
           </div>
+          <input type="text" name="_gotcha" className="honeypot" tabIndex="-1" autoComplete="off" aria-hidden="true" />
           <textarea name="message" rows="6" placeholder={ph.message} aria-label={ph.message} required value={form.message} onChange={handleChange} />
           <div className="form-actions">
             <button type="submit" className="btn btn-primary" disabled={status==='sending'}>{status==='sending' ? t.contact.sending : t.contact.send}</button>

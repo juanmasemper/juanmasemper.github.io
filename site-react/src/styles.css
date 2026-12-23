@@ -11,8 +11,6 @@
   --glow:rgba(124,92,255,.35);
   --shadow:0 24px 60px rgba(0,0,0,.45);
   --grid:rgba(124,92,255,.28);
-  --cube-line:rgba(34,211,238,.45);
-  --cube-fill:rgba(124,92,255,.07);
   --chip-bg:#131a3a;
   --card:#0d1330;
   --spot:rgba(124,92,255,.13);
@@ -31,8 +29,6 @@
   --glow:rgba(91,61,240,.25);
   --shadow:0 20px 50px rgba(30,41,80,.16);
   --grid:rgba(91,61,240,.2);
-  --cube-line:rgba(8,145,178,.45);
-  --cube-fill:rgba(91,61,240,.06);
   --chip-bg:#ffffff;
   --card:#ffffff;
   --spot:rgba(91,61,240,.1);
@@ -53,17 +49,8 @@ a{color:var(--accent2)}
 .orb-b{width:38vmax;height:38vmax;right:-12vmax;top:22vh;background:radial-gradient(circle,var(--accent2),transparent 65%);opacity:.35;transform:translate3d(calc(var(--mx,0) * -55px),calc(var(--my,0) * -35px - var(--sy,0) * .1px),0)}
 .orb-c{width:34vmax;height:34vmax;left:20vw;bottom:-18vmax;background:radial-gradient(circle,#ff4fa3,transparent 65%);opacity:.22;transform:translate3d(calc(var(--mx,0) * 30px),calc(var(--my,0) * 20px - var(--sy,0) * .03px),0)}
 .bg-floor{position:absolute;left:-50%;right:-50%;bottom:-8vh;height:62vh;transform-origin:50% 100%;transform:translateX(calc(var(--mx,0) * -24px)) perspective(520px) rotateX(64deg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;animation:grid-move 5s linear infinite;-webkit-mask-image:linear-gradient(to top,#000 5%,transparent 85%);mask-image:linear-gradient(to top,#000 5%,transparent 85%)}
-.bg-cube-wrap{position:absolute;perspective:900px;transform:translate3d(calc(var(--mx,0) * var(--depth) * 1px),calc(var(--my,0) * var(--depth) * 1px - var(--sy,0) * var(--depth) * .015px),0)}
-.bg-cube{position:relative;width:var(--size);height:var(--size);transform-style:preserve-3d;animation:cube-spin var(--speed) linear infinite}
-.bg-cube .face{position:absolute;inset:0;border:1px solid var(--cube-line);background:var(--cube-fill)}
-.bg-cube .front{transform:translateZ(calc(var(--size) / 2))}
-.bg-cube .back{transform:rotateY(180deg) translateZ(calc(var(--size) / 2))}
-.bg-cube .right{transform:rotateY(90deg) translateZ(calc(var(--size) / 2))}
-.bg-cube .left{transform:rotateY(-90deg) translateZ(calc(var(--size) / 2))}
-.bg-cube .top{transform:rotateX(90deg) translateZ(calc(var(--size) / 2))}
-.bg-cube .bottom{transform:rotateX(-90deg) translateZ(calc(var(--size) / 2))}
+.hyperspace{position:absolute;inset:0;display:block}
 @keyframes grid-move{to{background-position:0 64px}}
-@keyframes cube-spin{from{transform:rotateX(20deg) rotateY(0)}to{transform:rotateX(380deg) rotateY(360deg)}}
 
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;transform-origin:0 50%;transform:scaleX(var(--progress,0));background:linear-gradient(90deg,var(--accent),var(--accent2))}
 .spotlight{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(520px circle at var(--cx,-999px) var(--cy,-999px),var(--spot),transparent 65%)}
@@ -252,9 +239,9 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin-top:8px;background:line
   .hero-scene{--r:128px;height:290px}
   .avatar-wrap{width:128px;height:128px;margin:-64px 0 0 -64px}
   .orbit-chip{font-size:11px;padding:5px 10px}
+  .availability{font-size:12px;padding:6px 12px}
   .tech-grid{grid-template-columns:1fr}
   .contact-form .row{flex-direction:column}
-  .bg-cube-wrap{display:none}
   .timeline{padding-left:24px}
   .timeline-dot{left:-24px}
 }
@@ -269,3 +256,9 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin-top:8px;background:line
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* ---------- Disponibilidad y antispam ---------- */
+.availability{display:inline-flex;align-items:center;gap:9px;margin:4px 0 0;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pulse{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.honeypot{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}

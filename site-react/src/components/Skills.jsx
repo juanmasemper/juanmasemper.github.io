@@ -5,12 +5,12 @@ const CDN_BASE = 'https://cdn.jsdelivr.net/npm/simple-icons@9.18.0/icons/'
 
 // [nombre, slug de simple-icons o null si solo lleva texto]
 const TECH = {
-  Languages: [['Python','python'],['Java','openjdk'],['JavaScript','javascript'],['TypeScript','typescript'],['PHP','php'],['SQL',null]],
-  Backend: [['Django','django'],['Django REST Framework','django'],['Node.js','nodedotjs'],['Express','express'],['Flask','flask'],['Spring Boot','springboot'],['APIs REST',null],['GraphQL','graphql'],['Celery','celery'],['WebSockets',null]],
-  Frontend: [['React','react'],['Angular','angular'],['Vue.js','vuedotjs'],['HTML','html5'],['CSS','css3'],['Sass','sass'],['Bootstrap','bootstrap'],['Tailwind CSS','tailwindcss'],['Figma','figma'],['Adobe XD','adobexd']],
-  Data: [['PostgreSQL','postgresql'],['MySQL','mysql'],['MongoDB','mongodb'],['Firebase','firebase'],['SQL avanzado',null],['pandas','pandas'],['NumPy','numpy'],['Power BI','powerbi'],['Power Query',null],['Excel avanzado',null]],
-  AI: [['IA generativa',null],['LLMs',null],['Prompt engineering',null],['Embeddings',null],['RAG',null],['ChromaDB',null],['Gemini','googlegemini'],['Hugging Face','huggingface'],['ROUGE',null],['TensorFlow','tensorflow'],['Keras','keras'],['PyTorch','pytorch']],
-  DevOps: [['AWS','amazonaws'],['API Gateway','amazonapigateway'],['Docker','docker'],['Kubernetes','kubernetes'],['Git','git'],['GitHub','github'],['GitLab','gitlab'],['CI/CD',null],['Jenkins','jenkins'],['GitHub Actions','githubactions'],['pytest','pytest']]
+  Languages: [['Python','python'],['JavaScript','javascript'],['TypeScript','typescript'],['SQL',null],['Java','openjdk']],
+  Backend: [['Django','django'],['Django REST Framework','django'],['APIs REST',null],['Celery','celery'],['WebSockets',null],['Node.js','nodedotjs']],
+  Frontend: [['React','react'],['Next.js','nextdotjs'],['HTML','html5'],['CSS','css3'],['Tailwind CSS','tailwindcss']],
+  Data: [['PostgreSQL','postgresql'],['MySQL','mysql'],['Prisma','prisma'],['pandas','pandas'],['Power BI','powerbi'],['Excel avanzado',null]],
+  AI: [['IA generativa',null],['LLMs',null],['Prompt engineering',null],['RAG',null],['Embeddings',null],['Gemini','googlegemini']],
+  DevOps: [['Docker','docker'],['Git','git'],['GitHub','github'],['pytest','pytest'],['Vercel','vercel'],['AWS','amazonaws']]
 }
 
 const svgCache = new Map()

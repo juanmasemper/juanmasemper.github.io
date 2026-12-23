@@ -22,10 +22,11 @@ export default function Hero(){
             </div>
           </div>
           <div className="avatar-wrap">
-            <img src="/images/JuanmaFoto.png" alt="Juan Manuel Semper" className="avatar" />
+            <img src="/images/JuanmaFoto.webp" alt="Juan Manuel Semper" className="avatar" width="176" height="176" fetchpriority="high" />
           </div>
         </div>
       </div>
+      <p className="availability"><span className="pulse" aria-hidden="true" />{t.hero.badge}</p>
       <h1>Juan Manuel Semper</h1>
       <p className="role">{t.hero.role}</p>
       <p className="subtitle">{t.hero.subtitle}</p>

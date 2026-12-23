@@ -7,6 +7,7 @@ export const translations = {
       role: 'Desarrollador de Software · Ingeniería en Sistemas (UTN)',
       subtitle: 'Automatización · IA · Datos · Páginas y aplicaciones web a medida',
       meta: 'La Plata, Buenos Aires · Disponibilidad full time · presencial / híbrida / remota',
+      badge: 'Disponible para nuevos proyectos y oportunidades',
       cv: 'Descargar CV',
       contact: 'Escribime por WhatsApp',
       whatsappMessage: '¡Hola Juan Manuel! Vi tu portfolio y me gustaría hablar con vos sobre una consulta o un proyecto a medida.'
@@ -15,7 +16,7 @@ export const translations = {
       { value: 15, suffix: '+', label: 'apps Django en un sistema modular' },
       { value: 40, suffix: '+', label: 'endpoints REST desarrollados' },
       { value: 500, suffix: '+', label: 'inscripciones en la plataforma CNEISI' },
-      { value: 95, suffix: '%', label: 'de Ingeniería en Sistemas aprobada' }
+      { value: 7, suffix: '', label: 'proyectos web desarrollados' }
     ],
     about: {
       title: 'Perfil profesional',
@@ -66,7 +67,7 @@ export const translations = {
         { title: 'Desarrollo Frontend', where: 'CoderHouse', when: 'Agosto – Diciembre 2025', desc: 'HTML, CSS, JavaScript, React, diseño responsive, consumo de APIs y publicación de sitios.', icon: 'coderhouse' }
       ]
     },
-    projects: { title: 'Proyectos destacados', intro: 'Más proyectos y demos en mi GitHub:', all: 'Todos', filterLabel: 'Filtrar proyectos por tecnología', link: 'Ver proyecto ↗', close: 'Cerrar detalle' },
+    projects: { title: 'Proyectos destacados', intro: 'Más proyectos y demos en mi GitHub:', all: 'Todos', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Datos' }, filterLabel: 'Filtrar proyectos por tecnología', link: 'Ver proyecto ↗', close: 'Cerrar detalle' },
     contact: {
       title: 'Contacto',
       intro: 'Disponibilidad full time · presencial / híbrida / remota',
@@ -74,6 +75,7 @@ export const translations = {
       whatsapp: 'WhatsApp',
       copy: 'Copiar',
       copied: 'Copiado',
+      copyFailed: 'No se pudo copiar',
       send: 'Enviar mensaje',
       sending: 'Enviando...',
       success: 'Mensaje enviado',
@@ -90,6 +92,7 @@ export const translations = {
       role: 'Software Developer · Systems Engineering (UTN)',
       subtitle: 'Automation · AI · Data · Custom websites and web applications',
       meta: 'La Plata, Buenos Aires · Available full time · on-site / hybrid / remote',
+      badge: 'Open to new projects and opportunities',
       cv: 'Download CV',
       contact: 'Message me on WhatsApp',
       whatsappMessage: 'Hi Juan Manuel! I saw your portfolio and would like to discuss an inquiry or a custom project with you.'
@@ -98,7 +101,7 @@ export const translations = {
       { value: 15, suffix: '+', label: 'Django apps in a modular system' },
       { value: 40, suffix: '+', label: 'REST endpoints built' },
       { value: 500, suffix: '+', label: 'registrations on the CNEISI platform' },
-      { value: 95, suffix: '%', label: 'of the Systems Engineering degree completed' }
+      { value: 7, suffix: '', label: 'web projects built' }
     ],
     about: {
       title: 'Professional profile',
@@ -149,7 +152,7 @@ export const translations = {
         { title: 'Frontend Development', where: 'CoderHouse', when: 'August – December 2025', desc: 'HTML, CSS, JavaScript, React, responsive design, API consumption and site deployment.', icon: 'coderhouse' }
       ]
     },
-    projects: { title: 'Featured projects', intro: 'More projects and demos on my GitHub:', all: 'All', filterLabel: 'Filter projects by technology', link: 'View project ↗', close: 'Close details' },
+    projects: { title: 'Featured projects', intro: 'More projects and demos on my GitHub:', all: 'All', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Data' }, filterLabel: 'Filter projects by technology', link: 'View project ↗', close: 'Close details' },
     contact: {
       title: 'Contact',
       intro: 'Available full time · on-site / hybrid / remote',
@@ -157,6 +160,7 @@ export const translations = {
       whatsapp: 'WhatsApp',
       copy: 'Copy',
       copied: 'Copied',
+      copyFailed: 'Could not copy',
       send: 'Send message',
       sending: 'Sending...',
       success: 'Message sent',
