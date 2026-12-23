@@ -2,6 +2,7 @@ import React, { createContext, useContext } from 'react'
 
 export const translations = {
   es: {
+    meta: { title: 'Juan Manuel Semper | Desarrollador de Software', description: 'Portfolio de Juan Manuel Semper: estudiante avanzado de Ingeniería en Sistemas, desarrollo de software con Python y Django, análisis funcional, automatización, datos e IA.' },
     nav: { home: 'Inicio', about: 'Perfil', skills: 'Stack', experience: 'Experiencia', projects: 'Proyectos', contact: 'Contacto' },
     hero: {
       role: 'Desarrollador full stack en La Plata',
@@ -91,6 +92,7 @@ export const translations = {
     menu: { open: 'Abrir menú' }
   },
   en: {
+    meta: { title: 'Juan Manuel Semper | Software Developer', description: 'Portfolio of Juan Manuel Semper: advanced Systems Engineering student, software development with Python and Django, functional analysis, automation, data and AI.' },
     nav: { home: 'Home', about: 'Profile', skills: 'Stack', experience: 'Experience', projects: 'Projects', contact: 'Contact' },
     hero: {
       role: 'Full stack developer in La Plata, Argentina',
@@ -180,6 +182,9 @@ export const translations = {
     menu: { open: 'Open menu' }
   }
 }
+
+// Un texto puede ser igual en los dos idiomas (string) o tener una versión para cada uno ({ es, en }).
+export const localize = (text, lang) => typeof text === 'string' ? text : text[lang]
 
 export const LanguageContext = createContext({ lang: 'es', t: translations.es })
 export function useLanguage(){ return useContext(LanguageContext) }

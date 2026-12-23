@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect } from 'react'
-import { useLanguage } from '../i18n'
+import { useLanguage, localize } from '../i18n'
 import { Link } from '../router'
 import { projects, projectPath } from '../projects'
 
@@ -40,12 +40,13 @@ export default function ProjectPage({ slug }){
   const {lang, t} = useLanguage()
   const index = projects.findIndex(p => p.slug === slug)
   const project = projects[index]
+  const title = project && localize(project.title, lang)
   useProjectTheme(project)
 
   useEffect(() => {
     if(!project) return
     const defaults = { title: document.title, description: document.querySelector('meta[name="description"]')?.content }
-    setMeta(`${project.title} | Juan Manuel Semper`, project.desc[lang], projectPath(project.slug))
+    setMeta(`${title} | Juan Manuel Semper`, project.desc[lang], projectPath(project.slug))
     return () => setMeta(defaults.title, defaults.description, '/')
   }, [project, lang])
 
@@ -62,7 +63,7 @@ export default function ProjectPage({ slug }){
 
   const prev = projects[(index - 1 + projects.length) % projects.length]
   const next = projects[(index + 1) % projects.length]
-  const host = project.link ? new URL(project.link).host : `${t.projectPage.screenshot} · ${project.title}`
+  const host = project.link ? new URL(project.link).host : `${t.projectPage.screenshot} · ${title}`
 
   return (
     <main className="container project-page" key={project.slug}>
@@ -70,7 +71,7 @@ export default function ProjectPage({ slug }){
 
       <header className="case-hero">
         <p className="eyebrow">{t.projects.categories[project.category]}{project.context && <> · {project.context[lang]}</>}</p>
-        <h1>{project.title}</h1>
+        <h1>{title}</h1>
         <p className="case-summary">{project.desc[lang]}</p>
         <div className="cta case-cta">
           {project.link && <a className="btn btn-primary" href={project.link} target="_blank" rel="noreferrer">{t.projectPage.live} ↗</a>}
@@ -83,7 +84,7 @@ export default function ProjectPage({ slug }){
           <span className="dots"><i /><i /><i /></span>
           <span className="url">{host}</span>
         </div>
-        <img className="showcase-shot" src={project.img} alt={`${t.projectPage.screenshot}: ${project.title}`} style={{backgroundColor: project.previewBackground}} />
+        <img className="showcase-shot" src={project.img} alt={`${t.projectPage.screenshot}: ${title}`} style={{backgroundColor: project.previewBackground}} />
       </figure>
 
       <section className="section-card case-section">
@@ -109,18 +110,18 @@ export default function ProjectPage({ slug }){
         <p className="eyebrow">03 · {t.projectPage.stack}</p>
         <h2>{t.projectPage.stackTitle}</h2>
         <ul className="tag-list">
-          {project.stack.map((tech, i) => <li key={tech} style={{'--i': i}}>{tech}</li>)}
+          {project.stack.map((tech, i) => <li key={i} style={{'--i': i}}>{localize(tech, lang)}</li>)}
         </ul>
       </section>
 
       <nav className="case-nav" aria-label={t.projectPage.more}>
         <Link to={projectPath(prev.slug)} className="case-nav-card tilt" data-tilt="8">
           <span className="eyebrow">← {t.projectPage.prev}</span>
-          <strong>{prev.title}</strong>
+          <strong>{localize(prev.title, lang)}</strong>
         </Link>
         <Link to={projectPath(next.slug)} className="case-nav-card next tilt" data-tilt="8">
           <span className="eyebrow">{t.projectPage.next} →</span>
-          <strong>{next.title}</strong>
+          <strong>{localize(next.title, lang)}</strong>
         </Link>
       </nav>
     </main>

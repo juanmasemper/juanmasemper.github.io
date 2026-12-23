@@ -1,15 +1,15 @@
 import React from 'react'
-import { useLanguage } from '../i18n'
+import { useLanguage, localize } from '../i18n'
 
 const CDN_BASE = 'https://cdn.jsdelivr.net/npm/simple-icons@9.18.0/icons/'
 
 // [nombre, slug de simple-icons o null si solo lleva texto]
 const TECH = {
   Languages: [['Python','python'],['JavaScript','javascript'],['TypeScript','typescript'],['SQL',null],['Java','openjdk']],
-  Backend: [['Django','django'],['Django REST Framework','django'],['APIs REST',null],['Celery','celery'],['WebSockets',null],['Node.js','nodedotjs']],
+  Backend: [['Django','django'],['Django REST Framework','django'],[{es:'APIs REST', en:'REST APIs'},null],['Celery','celery'],['WebSockets',null],['Node.js','nodedotjs']],
   Frontend: [['React','react'],['Next.js','nextdotjs'],['HTML','html5'],['CSS','css3'],['Tailwind CSS','tailwindcss']],
-  Data: [['PostgreSQL','postgresql'],['MySQL','mysql'],['Prisma','prisma'],['pandas','pandas'],['Power BI','powerbi'],['Excel avanzado',null]],
-  AI: [['IA generativa',null],['LLMs',null],['Prompt engineering',null],['RAG',null],['Embeddings',null],['Gemini',null]],
+  Data: [['PostgreSQL','postgresql'],['MySQL','mysql'],['Prisma','prisma'],['pandas','pandas'],['Power BI','powerbi'],[{es:'Excel avanzado', en:'Advanced Excel'},null]],
+  AI: [[{es:'IA generativa', en:'Generative AI'},null],['LLMs',null],['Prompt engineering',null],['RAG',null],['Embeddings',null],['Gemini',null]],
   DevOps: [['Docker','docker'],['Git','git'],['GitHub','github'],['pytest','pytest'],['Vercel','vercel'],['AWS','amazonaws']]
 }
 
@@ -38,7 +38,7 @@ function IconInline({slug, name}){
 }
 
 export default function Skills(){
-  const {t} = useLanguage()
+  const {lang, t} = useLanguage()
   return (
     <section id="skills" className="skills">
       <h2>{t.skills.title}</h2>
@@ -47,12 +47,13 @@ export default function Skills(){
           <div key={group} className="tech-col" style={{'--c': c}}>
             <h3>{t.techGroups[group]}</h3>
             <ul data-magnify>
-              {items.map(([name, slug], i) => (
-                <li key={name} className="tech-item" style={{'--i': i}}>
+              {items.map(([label, slug], i) => {
+                const name = localize(label, lang)
+                return <li key={name} className="tech-item" style={{'--i': i}}>
                   {slug ? <IconInline slug={slug} name={name} /> : <span className="tech-icon dot" aria-hidden="true" />}
                   <span className="tech-name">{name}</span>
                 </li>
-              ))}
+              })}
             </ul>
           </div>
         ))}

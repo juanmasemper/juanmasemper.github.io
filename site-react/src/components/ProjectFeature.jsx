@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useLanguage } from '../i18n'
+import { useLanguage, localize } from '../i18n'
 import { Link } from '../router'
 import { projectPath } from '../projects'
 
@@ -16,7 +16,7 @@ export default function ProjectFeature({ project }){
   return (
     <article className="project-feature">
       <div className="feature-text">
-        <h3>{project.title}</h3>
+        <h3>{localize(project.title, lang)}</h3>
         <p>{c.text}</p>
         <Link className="text-link" to={projectPath(project.slug)}>{t.projects.open}</Link>
       </div>

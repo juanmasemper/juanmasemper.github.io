@@ -1,5 +1,5 @@
-import React, { useLayoutEffect, useState } from 'react'
-import { LanguageContext, translations } from './i18n'
+import React, { useEffect, useLayoutEffect, useState } from 'react'
+import { LanguageContext, translations, useLanguage } from './i18n'
 import { useRoute, getLastNavigation, getPreviousPath, scrollToHash } from './router'
 import { withTransition, revealCard, focusPage } from './transitions'
 import Header from './components/Header'
@@ -15,6 +15,13 @@ import ProjectPage from './components/ProjectPage'
 import Footer from './components/Footer'
 
 function Home(){
+  const {t} = useLanguage()
+
+  useEffect(() => {
+    document.title = t.meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
+  }, [t])
+
   return (
     <main className="container home">
       <Hero />

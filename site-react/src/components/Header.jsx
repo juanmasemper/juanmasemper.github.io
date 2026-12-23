@@ -23,7 +23,7 @@ export default function Header({theme, lang, onLanguageChange, onToggleTheme}){
 
   return (
     <header className="site-header">
-      <Link className="brand" to="/" aria-label="Juan Manuel Semper · Inicio">
+      <Link className="brand" to="/" aria-label={`Juan Manuel Semper · ${t.nav.home}`}>
         <Logo size={38} />
         <span className="wordmark">juan<b>semper</b><i>/dev</i></span>
       </Link>

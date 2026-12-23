@@ -53,7 +53,7 @@
 
 .home .projects-more{margin-top:clamp(64px,7vw,96px)}
 .project-filters{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 20px}
-.project-filters button{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:500 1rem var(--font-body);cursor:pointer;transition:color .25s}
+.project-filters button{min-width:44px;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:500 1rem var(--font-body);cursor:pointer;transition:color .25s}
 .project-filters button:hover{color:var(--text)}
 .project-filters button.active{color:var(--on-accent)}
 .filter-pill{position:absolute;left:0;top:0;z-index:-1;border-radius:6px;background:var(--accent);transition:transform .45s var(--ease-out),width .45s var(--ease-out),height .45s var(--ease-out)}

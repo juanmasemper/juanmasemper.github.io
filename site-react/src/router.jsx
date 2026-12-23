@@ -60,6 +60,12 @@ export function useRoute(){
     const onPush = change
     const onPop = e => {
       lastNavigation = 'pop'
+      // Entre anclas de la misma página no cambia la ruta: solo hay que volver a la posición guardada o a la sección.
+      if(window.location.pathname === rendered.current){
+        const saved = e.state?.scrollY
+        if(typeof saved === 'number') window.scrollTo({ top: saved, behavior: 'smooth' })
+        else if(!scrollToHash(window.location.hash)) window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
       // El gesto de "atrás" de algunos navegadores ya trae su propia animación: no sumar otra.
       if(e.hasUAVisualTransition) commit()
       else change()

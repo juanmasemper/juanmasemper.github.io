@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react'
-import { useLanguage } from '../i18n'
+import { useLanguage, localize } from '../i18n'
 import { Link } from '../router'
 import { projects, projectPath } from '../projects'
 import { withTransition } from '../transitions'
@@ -60,9 +60,9 @@ export default function Projects(){
           <Link key={p.slug} to={projectPath(p.slug)} className="project" style={{'--i': i, '--vt': `card-${p.slug}`}}>
             <div className="thumb" data-shot={p.slug} style={thumbStyle(p)} aria-hidden="true" />
             <div className="info">
-              <strong>{p.title}</strong>
+              <strong>{localize(p.title, lang)}</strong>
               <span className="desc">{p.desc[lang]}</span>
-              <span className="project-tags">{p.tags.join(', ')}</span>
+              <span className="project-tags">{p.tags.map(tag => localize(tag, lang)).join(', ')}</span>
             </div>
           </Link>
         ))}

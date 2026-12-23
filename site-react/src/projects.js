@@ -1,9 +1,9 @@
 // Proyectos destacados. Cada uno tiene su página en /proyectos/<slug>.
-// Los textos van en español (es) e inglés (en); category usa las claves de t.projects.categories.
+// Los textos van en español (es) e inglés (en), salvo nombres que no se traducen (ver localize en i18n.js); category usa las claves de t.projects.categories.
 export const projects = [
   {
     slug: 'epsi-gestion',
-    title: 'EPSI · Sistema de gestión',
+    title: { es: 'EPSI · Sistema de gestión', en: 'EPSI · Management system' },
     // Identidad tomada de epsi-gestion.vercel.app (modo oscuro).
     theme: {
       vars: { '--bg': '#15110e', '--page-bg': 'radial-gradient(ellipse at 50% 0, rgba(132,80,18,.35), transparent 60%), #15110e', '--surface': '#241c15', '--surface-2': '#2e241b', '--card': '#241c15', '--chip-bg': '#2e241b', '--border': 'rgba(255,195,109,.16)', '--text': '#f9f0e3', '--heading': '#f9f0e3', '--muted': '#c6b49c', '--accent': '#ffb54e', '--accent2': '#ffc779', '--on-accent': '#2d1b0b', '--glow': 'rgba(255,181,78,.25)', '--shadow': '0 20px 50px rgba(0,0,0,.45)', '--font-display': 'Georgia, serif', '--font-body': 'system-ui, -apple-system, "Segoe UI", sans-serif' },
@@ -89,7 +89,7 @@ export const projects = [
   },
   {
     slug: 'cneisi',
-    title: 'Plataforma de inscripciones CNEISI',
+    title: { es: 'Plataforma de inscripciones CNEISI', en: 'CNEISI registration platform' },
     // Sin sitio publicado: colores tomados de la captura de la plataforma.
     theme: {
       vars: { '--bg': '#ffffff', '--page-bg': '#ffffff', '--surface': '#f4fbfb', '--surface-2': '#ecfbff', '--card': '#ffffff', '--chip-bg': '#ecfbff', '--border': '#cdeef1', '--text': '#181818', '--heading': '#181818', '--muted': '#4f5a66', '--accent': '#1a6be0', '--accent2': '#2f66b5', '--on-accent': '#ffffff', '--glow': 'rgba(26,107,224,.2)', '--shadow': '0 10px 30px rgba(24,24,24,.08)', '--font-display': 'Montserrat, Arial, sans-serif', '--font-body': 'Montserrat, Arial, sans-serif' },
@@ -97,8 +97,8 @@ export const projects = [
       scheme: 'light'
     },
     category: 'fullstack',
-    tags: ['Django', 'REST API', 'JavaScript'],
-    stack: ['Django', 'APIs REST', 'JavaScript'],
+    tags: ['Django', { es: 'APIs REST', en: 'REST APIs' }, 'JavaScript'],
+    stack: ['Django', { es: 'APIs REST', en: 'REST APIs' }, 'JavaScript'],
     img: '/images/cneisi-preview.webp',
     code: 'https://github.com/juanmasemper/cneisi',
     context: { es: 'Proyecto en equipo · 2024', en: 'Team project · 2024' },
@@ -117,7 +117,7 @@ export const projects = [
   },
   {
     slug: 'epsi-links',
-    title: 'EPSI · Linktree personalizado',
+    title: { es: 'EPSI · Linktree personalizado', en: 'EPSI · Custom Linktree' },
     // Identidad tomada de epsi-citybell-laplata.vercel.app.
     theme: {
       vars: { '--bg': '#15110e', '--page-bg': 'radial-gradient(ellipse at 50% 0, rgba(82,50,28,.55), transparent 62%), #15110e', '--surface': 'rgba(255,255,255,.04)', '--surface-2': 'rgba(255,255,255,.07)', '--card': '#1d1713', '--chip-bg': '#1d1713', '--border': 'rgba(255,255,255,.075)', '--text': '#f9f0e3', '--heading': '#f9f0e3', '--muted': '#c6b49c', '--accent': '#ffb54e', '--accent2': '#ffb54e', '--on-accent': '#2d1b0b', '--glow': 'rgba(255,181,78,.25)', '--shadow': '0 20px 50px rgba(0,0,0,.4)', '--font-display': 'Georgia, serif', '--font-body': 'Arial, Helvetica, sans-serif' },
@@ -145,7 +145,7 @@ export const projects = [
   },
   {
     slug: 'portfolio',
-    title: 'Portfolio web personal',
+    title: { es: 'Portfolio web personal', en: 'Personal web portfolio' },
     category: 'frontend',
     tags: ['React', 'JavaScript', 'Canvas 4D'],
     stack: ['React', 'Vite', 'Canvas 2D', 'CSS', 'Vercel'],

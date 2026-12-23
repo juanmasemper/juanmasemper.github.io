@@ -307,8 +307,14 @@ html[data-vt="filter"]::view-transition-new(*):only-child{animation:card-in .42s
   .nav a:last-child{border-bottom:0}
   .nav a::after{display:none}
 }
+/* Zonas táctiles de 44 px en pantallas chicas o táctiles; con mouse se mantiene el tamaño compacto */
+@media(max-width:860px),(pointer:coarse){
+  .icon-btn{min-width:44px;height:44px}
+  .site-header .brand{min-width:44px;min-height:44px}
+  .back-link{min-height:44px}
+  .home .projects-github a{display:inline-flex;align-items:center;min-height:44px}
+}
 @media(max-width:640px){
-  .icon-btn{min-width:42px;height:42px}
   .wordmark{display:none}
   .case-nav{grid-template-columns:1fr}
   .case-nav-card.next{text-align:left;align-items:flex-start}

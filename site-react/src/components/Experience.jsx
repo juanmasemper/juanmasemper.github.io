@@ -1,14 +1,14 @@
 import React from 'react'
-import { useLanguage } from '../i18n'
+import { useLanguage, localize } from '../i18n'
 
 const DIPLOMAS = [
-  {src: '/images/coderhouse-react.png', title: 'Desarrollo Web'},
+  {src: '/images/coderhouse-react.png', title: {es: 'Desarrollo Web', en: 'Web Development'}},
   {src: '/images/coderhouse-js.png', title: 'JavaScript'},
   {src: '/images/coderhouse-web.png', title: 'React JS'}
 ]
 
 export default function Experience(){
-  const {t} = useLanguage()
+  const {lang, t} = useLanguage()
   return (
     <section id="experience" className="experience">
       <h2>{t.experience.title}</h2>
@@ -48,8 +48,8 @@ export default function Experience(){
         <div className="diploma-grid">
           {DIPLOMAS.map((d, i) => (
             <a key={d.src} className="diploma tilt" data-tilt="8" style={{'--i': i}} href={d.src} target="_blank" rel="noreferrer">
-              <img src={d.src} alt={`${t.experience.diplomas}: ${d.title}`} onError={ev => { ev.currentTarget.onerror = null; ev.currentTarget.src = '/images/coderhouse-diploma-1.svg' }} />
-              <span>{d.title}</span>
+              <img src={d.src} alt={`${t.experience.diplomas}: ${localize(d.title, lang)}`} onError={ev => { ev.currentTarget.onerror = null; ev.currentTarget.src = '/images/coderhouse-diploma-1.svg' }} />
+              <span>{localize(d.title, lang)}</span>
             </a>
           ))}
         </div>
