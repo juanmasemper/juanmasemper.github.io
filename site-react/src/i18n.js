@@ -14,8 +14,7 @@ export const translations = {
     stats: [
       { value: 15, suffix: '+', label: 'apps Django en un sistema modular' },
       { value: 40, suffix: '+', label: 'endpoints REST desarrollados' },
-      { value: 500, suffix: '+', label: 'inscripciones en la plataforma CNEISI' },
-      { value: 7, suffix: '', label: 'proyectos web desarrollados' }
+      { value: 8, suffix: '', label: 'proyectos web desarrollados' }
     ],
     about: {
       title: 'Perfil profesional',
@@ -66,7 +65,7 @@ export const translations = {
         { title: 'Desarrollo Frontend', where: 'CoderHouse', when: 'Agosto – Diciembre 2025', desc: 'HTML, CSS, JavaScript, React, diseño responsive, consumo de APIs y publicación de sitios.', icon: 'coderhouse' }
       ]
     },
-    projects: { title: 'Proyectos destacados', rest: 'Más trabajos', compare: { text: 'El congreso nacional de estudiantes de sistemas gestionaba sus inscripciones en planillas. En equipo hicimos la plataforma, que recibió más de 500.', alt: 'Página de inicio de la plataforma de inscripciones CNEISI', label: 'Compará el antes y el después', before: 'Planilla de ejemplo', after: 'Plataforma real', columns: ['Nombre', 'Regional', 'Pago', 'Estado', 'Nota'], sample: 'Ejemplo', yes: 'Sí' }, intro: 'Más proyectos y demos en mi GitHub:', all: 'Todos', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Datos' }, filterLabel: 'Filtrar proyectos por tecnología', open: 'Ver caso de estudio' },
+    projects: { title: 'Proyectos destacados', rest: 'Más trabajos', intro: 'Más proyectos y demos en mi GitHub:', all: 'Todos', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Datos' }, filterLabel: 'Filtrar proyectos por tecnología', open: 'Ver caso de estudio' },
     projectPage: { back: 'Volver a proyectos', live: 'Ver sitio en vivo', code: 'Ver código', screenshot: 'Captura', overview: 'Resumen', overviewTitle: 'De qué se trata', features: 'Funcionalidades', featuresTitle: 'Qué hace', stack: 'Stack', stackTitle: 'Tecnologías', prev: 'Anterior', next: 'Siguiente', more: 'Más proyectos', notFound: 'No encontré ese proyecto' },
     footer: { tagline: 'Software a medida · Automatización · Datos e IA' },
     contact: {
@@ -104,8 +103,7 @@ export const translations = {
     stats: [
       { value: 15, suffix: '+', label: 'Django apps in a modular system' },
       { value: 40, suffix: '+', label: 'REST endpoints built' },
-      { value: 500, suffix: '+', label: 'registrations on the CNEISI platform' },
-      { value: 7, suffix: '', label: 'web projects built' }
+      { value: 8, suffix: '', label: 'web projects built' }
     ],
     about: {
       title: 'Professional profile',
@@ -156,7 +154,7 @@ export const translations = {
         { title: 'Frontend Development', where: 'CoderHouse', when: 'August – December 2025', desc: 'HTML, CSS, JavaScript, React, responsive design, API consumption and site deployment.', icon: 'coderhouse' }
       ]
     },
-    projects: { title: 'Featured projects', rest: 'More work', compare: { text: 'The national congress of systems engineering students ran its registrations on spreadsheets. As a team we built the platform, which handled more than 500.', alt: 'Home page of the CNEISI registration platform', label: 'Compare before and after', before: 'Sample spreadsheet', after: 'Real platform', columns: ['Name', 'Campus', 'Paid', 'Status', 'Note'], sample: 'Sample', yes: 'Yes' }, intro: 'More projects and demos on my GitHub:', all: 'All', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Data' }, filterLabel: 'Filter projects by technology', open: 'View case study' },
+    projects: { title: 'Featured projects', rest: 'More work', intro: 'More projects and demos on my GitHub:', all: 'All', categories: { fullstack: 'Full stack', frontend: 'Frontend', data: 'Data' }, filterLabel: 'Filter projects by technology', open: 'View case study' },
     projectPage: { back: 'Back to projects', live: 'View live site', code: 'View code', screenshot: 'Screenshot', overview: 'Overview', overviewTitle: 'What it is', features: 'Features', featuresTitle: 'What it does', stack: 'Stack', stackTitle: 'Technologies', prev: 'Previous', next: 'Next', more: 'More projects', notFound: 'Project not found' },
     footer: { tagline: 'Custom software · Automation · Data & AI' },
     contact: {

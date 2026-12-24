@@ -21,6 +21,11 @@ export const projects = [
       es: 'Gestión de pacientes, sesiones y pagos para Espacio Psi Interdisciplinario',
       en: 'Patient, session and payment management for Espacio Psi Interdisciplinario'
     },
+    // Presentación en la portada, donde va como proyecto principal.
+    feature: {
+      es: 'Un sistema a medida para que los profesionales de Espacio Psi Interdisciplinario lleven pacientes, sesiones y pagos en un solo lugar. Cada uno entra con su cuenta, y se integra con WhatsApp para la atención y los comprobantes.',
+      en: 'A custom system that lets the professionals at Espacio Psi Interdisciplinario manage patients, sessions and payments in one place. Each one signs in with their own account, and it integrates with WhatsApp for inquiries and receipts.'
+    },
     detail: {
       es: 'Aplicación web a medida que centraliza pacientes, sesiones, vencimientos y estados de pago. Incluye acceso privado por profesional, historial de actividad e integración con WhatsApp para la atención y la gestión de comprobantes. Desarrollada con Next.js y una base de datos libSQL, con despliegue en Vercel.',
       en: 'Custom web application that brings together patients, sessions, due dates and payment statuses. Includes private access for each professional, an activity history and WhatsApp integration for inquiries and payment receipt management. Built with Next.js and a libSQL database, deployed on Vercel.'
@@ -28,6 +33,33 @@ export const projects = [
     features: {
       es: ['Pacientes y sesiones centralizados en un solo lugar', 'Control de vencimientos y estados de pago', 'Acceso privado para cada profesional', 'Historial de actividad', 'Integración con WhatsApp para la atención y los comprobantes'],
       en: ['Patients and sessions in one place', 'Due dates and payment status tracking', 'Private access for each professional', 'Activity history', 'WhatsApp integration for inquiries and receipts']
+    }
+  },
+  {
+    slug: 'simofleet',
+    title: { es: 'SIMOFLEET · Monitoreo de flotas', en: 'SIMOFLEET · Fleet monitoring' },
+    // Identidad tomada del modo oscuro del sistema (app/globals.css del repo frontend).
+    theme: {
+      vars: { '--bg': '#0b1020', '--page-bg': '#0b1020', '--surface': '#151d32', '--surface-2': '#202a46', '--card': '#151d32', '--chip-bg': '#202a46', '--border': '#2d3856', '--text': '#f8fafc', '--heading': '#f8fafc', '--muted': '#b8c2d6', '--accent': '#9298ff', '--accent2': '#a5aaff', '--on-accent': '#0b1020', '--glow': 'rgba(124,131,255,.25)', '--shadow': '0 20px 50px rgba(0,0,0,.45)', '--font-display': '"DM Sans", Arial, sans-serif', '--font-body': '"DM Sans", Arial, sans-serif' },
+      fonts: 'family=DM+Sans:wght@400;500;600;700',
+      scheme: 'dark'
+    },
+    category: 'fullstack',
+    tags: ['Next.js', 'Node.js', 'PostgreSQL', 'Go'],
+    stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'RabbitMQ', 'Socket.IO', 'Go'],
+    img: '/images/simofleet-preview.webp',
+    context: { es: 'Proyecto Final de Ingeniería en Sistemas, UTN La Plata · 2026', en: 'Systems Engineering final project, UTN La Plata · 2026' },
+    desc: {
+      es: 'Seguimiento de vehículos por GPS, con mapa, alertas e historial de recorridos · Tesis en equipo de cinco',
+      en: 'GPS vehicle tracking with a map, alerts and route history · Thesis by a team of five'
+    },
+    detail: {
+      es: 'Plataforma web para monitorear una flota de vehículos. Un servicio en Go recibe los datos de los GPS y los envía por RabbitMQ a una API en Node.js, que los guarda en PostgreSQL y actualiza el mapa en tiempo real. La hicimos entre cinco. Trabajé en el alta de usuarios del frontend, la validación de los datos de GPS en la API y en el servicio de Go, las pruebas y la documentación final.',
+      en: 'Web platform for monitoring a vehicle fleet. A Go service receives data from the GPS devices and sends it through RabbitMQ to a Node.js API, which stores it in PostgreSQL and updates the map in real time. Five of us built it. I worked on user registration in the frontend, GPS data validation in the API and the Go service, testing and the final documentation.'
+    },
+    features: {
+      es: ['Mapa con la posición de cada vehículo', 'Alertas que el operador se asigna y resuelve, con registro de quién y cuándo', 'Historial de recorridos con distancia, duración y velocidad', 'Permisos por rol: cada cliente ve solo su propia flota', 'Gestión de clientes, usuarios, vehículos y dispositivos GPS'],
+      en: ['Map with the position of each vehicle', 'Alerts that operators take on and resolve, with a record of who and when', 'Route history with distance, duration and speed', 'Role-based permissions: each client sees only their own fleet', 'Management of clients, users, vehicles and GPS devices']
     }
   },
   {
@@ -88,34 +120,6 @@ export const projects = [
     }
   },
   {
-    slug: 'cneisi',
-    title: { es: 'Plataforma de inscripciones CNEISI', en: 'CNEISI registration platform' },
-    // Sin sitio publicado: colores tomados de la captura de la plataforma.
-    theme: {
-      vars: { '--bg': '#ffffff', '--page-bg': '#ffffff', '--surface': '#f4fbfb', '--surface-2': '#ecfbff', '--card': '#ffffff', '--chip-bg': '#ecfbff', '--border': '#cdeef1', '--text': '#181818', '--heading': '#181818', '--muted': '#4f5a66', '--accent': '#1a6be0', '--accent2': '#2f66b5', '--on-accent': '#ffffff', '--glow': 'rgba(26,107,224,.2)', '--shadow': '0 10px 30px rgba(24,24,24,.08)', '--font-display': 'Montserrat, Arial, sans-serif', '--font-body': 'Montserrat, Arial, sans-serif' },
-      fonts: 'family=Montserrat:wght@400;500;600;800',
-      scheme: 'light'
-    },
-    category: 'fullstack',
-    tags: ['Django', { es: 'APIs REST', en: 'REST APIs' }, 'JavaScript'],
-    stack: ['Django', { es: 'APIs REST', en: 'REST APIs' }, 'JavaScript'],
-    img: '/images/cneisi-preview.webp',
-    code: 'https://github.com/juanmasemper/cneisi',
-    context: { es: 'Proyecto en equipo · 2024', en: 'Team project · 2024' },
-    desc: {
-      es: 'Inscripciones al Congreso Nacional de Estudiantes de Ingeniería en Sistemas · +500 inscripciones · Proyecto en equipo',
-      en: 'Registration for the National Congress of Systems Engineering Students · 500+ registrations · Team project'
-    },
-    detail: {
-      es: 'Plataforma full stack desarrollada en equipo para 500+ inscripciones: modelado de datos, APIs REST, autenticación, panel de gestión y seguimiento de estados. Digitalización del proceso administrativo previamente gestionado en planillas.',
-      en: 'Full stack platform built as a team for 500+ registrations: data modeling, REST APIs, authentication, management panel and status tracking. Digitization of the administrative process previously handled in spreadsheets.'
-    },
-    features: {
-      es: ['Más de 500 inscripciones gestionadas', 'Modelado de datos y APIs REST', 'Autenticación y panel de gestión', 'Seguimiento del estado de cada inscripción', 'Digitalización de un proceso que se llevaba en planillas'],
-      en: ['500+ registrations handled', 'Data modeling and REST APIs', 'Authentication and management panel', 'Status tracking for each registration', 'Digitized a process previously run on spreadsheets']
-    }
-  },
-  {
     slug: 'epsi-links',
     title: { es: 'EPSI · Linktree personalizado', en: 'EPSI · Custom Linktree' },
     // Identidad tomada de epsi-citybell-laplata.vercel.app.
@@ -166,6 +170,34 @@ export const projects = [
     features: {
       es: ['Teseracto 4D en Canvas que reacciona al scroll y al puntero', 'La captura de cada proyecto se transforma en su página al abrirlo', 'Página de caso de estudio para cada proyecto', 'Versión en español e inglés, tema claro y oscuro', 'Identidad visual propia'],
       en: ['4D tesseract on Canvas that reacts to scroll and pointer', 'Each project screenshot morphs into its own page when opened', 'Case study page for each project', 'Spanish and English versions, light and dark theme', 'Custom visual identity']
+    }
+  },
+  {
+    slug: 'cneisi',
+    title: { es: 'Plataforma de inscripciones CNEISI', en: 'CNEISI registration platform' },
+    // Sin sitio publicado: colores tomados de la captura de la plataforma.
+    theme: {
+      vars: { '--bg': '#ffffff', '--page-bg': '#ffffff', '--surface': '#f4fbfb', '--surface-2': '#ecfbff', '--card': '#ffffff', '--chip-bg': '#ecfbff', '--border': '#cdeef1', '--text': '#181818', '--heading': '#181818', '--muted': '#4f5a66', '--accent': '#1a6be0', '--accent2': '#2f66b5', '--on-accent': '#ffffff', '--glow': 'rgba(26,107,224,.2)', '--shadow': '0 10px 30px rgba(24,24,24,.08)', '--font-display': 'Montserrat, Arial, sans-serif', '--font-body': 'Montserrat, Arial, sans-serif' },
+      fonts: 'family=Montserrat:wght@400;500;600;800',
+      scheme: 'light'
+    },
+    category: 'frontend',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Django'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Django'],
+    img: '/images/cneisi-preview.webp',
+    code: 'https://github.com/juanmasemper/cneisi',
+    context: { es: 'Proyecto en equipo · 2024', en: 'Team project · 2024' },
+    desc: {
+      es: 'Inscripciones al Congreso Nacional de Estudiantes de Ingeniería en Sistemas · Proyecto en equipo, participé en el frontend',
+      en: 'Registration for the National Congress of Systems Engineering Students · Team project, I worked on the frontend'
+    },
+    detail: {
+      es: 'Plataforma web hecha en equipo para gestionar las inscripciones al congreso, que antes se llevaban en planillas. Recibió más de 500 inscripciones. Mi participación fue en el frontend.',
+      en: 'Web platform built by a team to manage registrations for the congress, previously handled in spreadsheets. It received more than 500 registrations. My contribution was on the frontend.'
+    },
+    features: {
+      es: ['Página pública del congreso', 'Inscripción de asistentes', 'Panel de gestión', 'Seguimiento del estado de cada inscripción'],
+      en: ['Public page for the congress', 'Attendee registration', 'Management panel', 'Status tracking for each registration']
     }
   },
   {

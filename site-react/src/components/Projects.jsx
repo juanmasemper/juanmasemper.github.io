@@ -5,7 +5,7 @@ import { projects, projectPath } from '../projects'
 import { withTransition } from '../transitions'
 import ProjectFeature from './ProjectFeature'
 
-const FEATURED = projects.find(p => p.slug === 'cneisi')
+const FEATURED = projects.find(p => p.slug === 'epsi-gestion')
 const REST = projects.filter(p => p !== FEATURED)
 
 export function thumbStyle(p){
