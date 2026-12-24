@@ -133,7 +133,6 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin-top:8px;color:var(--tex
 
 /* ---------- Footer ---------- */
 .footer{text-align:center;padding:36px 24px 44px;color:var(--muted);font-size:14px}
-.visitor-counter{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
 
 /* ---------- Identidad: logo, eyebrows y footer ---------- */
 .logo-mark{display:block;flex:0 0 auto;overflow:visible}
